@@ -3,10 +3,10 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="description" content="Portiqo legt für jede deiner Aktien fest, welche Ereignisse über die These entscheiden, prüft sie automatisch und meldet sich morgens, wenn es so weit ist.">
-<title>Portiqo – Monitoring für deine Aktien</title>
-<meta property="og:title" content="Portiqo – Wissen, was passieren muss. Erfahren, wenn es passiert.">
-<meta property="og:description" content="Ereignis-Monitoring und Morgen-Briefing für Einzelaktien-Anleger. Jetzt auf die Warteliste.">
+<meta name="description" content="Für jede Aktie hält Portiqo fest, woran deine These hängt – und prüft es laufend. Was sich bewegt, steht am nächsten Morgen mit Quelle in deinem Postfach. Private Beta.">
+<title>Portiqo – Deine Aktien unter ständiger Beobachtung</title>
+<meta property="og:title" content="Portiqo – Deine Aktien unter ständiger Beobachtung.">
+<meta property="og:description" content="Thesen-Monitoring und Morgen-Briefing für Einzelaktien-Anleger. Jetzt Beta-Zugang anfragen.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://portiqo.ai/">
 <script>
@@ -27,7 +27,7 @@
     --text:#0f172a; --muted:#64748b; --line:#e2e8f0;
     --accent:#2563eb; --accent-ink:#1d4ed8; --accent-soft:#e6eeff;
     --up:#16a34a; --down:#dc2626; --amber:#d97706;
-    --up-soft:#e8f7ee; --amber-soft:#fdf3e2;
+    --up-soft:#e8f7ee; --down-soft:#fdecec; --amber-soft:#fdf3e2;
     --on-hero:#f8fafc; --on-hero-muted:#94a3b8;
     --radius:14px; --maxw:1080px;
     --f-display:"Sora",system-ui,Segoe UI,Roboto,Helvetica,Arial,sans-serif;
@@ -41,7 +41,7 @@
       --text:#e6edf6; --muted:#94a3b8; --line:#1e293b;
       --accent:#3b82f6; --accent-ink:#93b4f5; --accent-soft:#132a52;
       --up:#4ade80; --down:#f87171; --amber:#f59e0b;
-      --up-soft:#10291c; --amber-soft:#2a2112;
+      --up-soft:#10291c; --down-soft:#2a1416; --amber-soft:#2a2112;
     }
   }
   :root[data-theme="dark"]{
@@ -50,10 +50,10 @@
     --text:#e6edf6; --muted:#94a3b8; --line:#1e293b;
     --accent:#3b82f6; --accent-ink:#93b4f5; --accent-soft:#132a52;
     --up:#4ade80; --down:#f87171; --amber:#f59e0b;
-    --up-soft:#10291c; --amber-soft:#2a2112;
+    --up-soft:#10291c; --down-soft:#2a1416; --amber-soft:#2a2112;
   }
 
-  /* Variante a = Monitoring (Mechanik), b = Morgen-Briefing, c = Wissen/Handeln/Schlafen */
+  /* Varianten-Schalter (Messung): in v2 gibt es nur noch einen Text, die Regel bleibt für spätere Tests. */
   [data-v="a"] .vb,[data-v="a"] .vc,[data-v="b"] .va,[data-v="b"] .vc,[data-v="c"] .va,[data-v="c"] .vb{display:none !important;}
   .beats{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:40px;}
   .beat{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:24px 22px;}
@@ -98,36 +98,32 @@
   .hero{background:radial-gradient(120% 120% at 85% -10%, var(--hero-2) 0%, var(--hero) 55%);
     color:var(--on-hero);border-bottom:1px solid var(--hero-line);}
   .hero .grid{display:grid;grid-template-columns:1.05fr .95fr;gap:44px;align-items:center;padding-block:60px 70px;}
-  .eyebrow{font-family:var(--f-mono);text-transform:uppercase;letter-spacing:.18em;
-    font-size:11px;color:var(--on-hero-muted);margin:0 0 18px;}
   .badge{display:inline-flex;align-items:center;gap:8px;font-family:var(--f-mono);font-size:11px;
     letter-spacing:.08em;text-transform:uppercase;color:#cdd6e4;border:1px solid var(--hero-line);
     background:var(--hero-2);border-radius:999px;padding:5px 11px;margin-bottom:18px;}
   .badge .dot{width:7px;height:7px}
   .hero h1{font-size:clamp(31px,4.8vw,50px);font-weight:800;line-height:1.07;color:#fff;}
-  .hero p.lead{color:#cdd6e4;font-size:clamp(16px,1.5vw,18px);margin:20px 0 0;max-width:40ch;}
+  .hero p.lead{color:#cdd6e4;font-size:clamp(16px,1.5vw,18px);margin:20px 0 0;max-width:46ch;}
+  .hero p.tagline{font-family:var(--f-mono);font-size:12.5px;letter-spacing:.04em;color:var(--on-hero-muted);margin:16px 0 0;}
   .dot{width:8px;height:8px;border-radius:50%;display:inline-block;flex:none}
   .d-g{background:#22c55e}.d-y{background:#f59e0b}.d-r{background:#f87171}.d-b{background:#3b82f6}
 
   /* SIGNUP FORM */
   .signup{margin-top:28px;max-width:470px;}
   .signup .fr{display:flex;gap:8px;}
-  .signup input[type=email]{flex:1;min-width:0;font:inherit;font-size:15px;padding:12px 14px;border-radius:10px;
+  .signup input[type=email],.signup input[type=text].watch{flex:1;min-width:0;font:inherit;font-size:15px;padding:12px 14px;border-radius:10px;
     border:1px solid var(--hero-line);background:#0b1426;color:#fff;}
-  .signup input[type=email]::placeholder{color:#7d8aa1}
-  .signup input[type=email]:focus{outline:2px solid var(--accent);outline-offset:1px;border-color:transparent}
+  .signup input.watch{width:100%;margin-bottom:8px}
+  .signup .wl{display:block;font-size:13px;color:#cdd6e4;margin:0 0 6px}
+  .signup input::placeholder{color:#7d8aa1}
+  .signup input[type=email]:focus,.signup input.watch:focus{outline:2px solid var(--accent);outline-offset:1px;border-color:transparent}
   .signup .hint{font-size:12.5px;color:var(--on-hero-muted);margin:10px 0 0;line-height:1.5;}
   .signup .hint a{color:#cdd6e4}
   .signup .err{color:#fca5a5;font-size:13px;margin:8px 0 0;min-height:0}
-  .eb-flag{display:none;margin:0 0 10px;font-size:13px;color:#cdd6e4;align-items:center;gap:8px;}
-  .eb-flag.on{display:flex}
-  .eb-flag b{color:#fff}
   .hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
-  .light .signup input[type=email]{background:var(--surface);color:var(--text);border-color:var(--line)}
-  .light .signup input[type=email]::placeholder{color:var(--muted)}
-  .light .signup .hint{color:var(--muted)} .light .signup .hint a{color:var(--accent-ink)}
-  .light .signup .err{color:var(--down)}
-  .light .eb-flag{color:var(--muted)} .light .eb-flag b{color:var(--text)}
+  .loginlink{margin:14px 0 0;font-size:13.5px;color:var(--on-hero-muted);}
+  .loginlink a{color:#cdd6e4;text-decoration:none;font-weight:600;border-bottom:1px solid var(--hero-line);}
+  .loginlink a:hover{color:#fff;border-color:#cdd6e4}
 
   .trust{display:flex;flex-wrap:wrap;gap:8px 18px;margin-top:24px;font-size:12.5px;color:var(--on-hero-muted);}
   .trust span{display:inline-flex;align-items:center;gap:7px;}
@@ -150,7 +146,7 @@
   .chips input:focus-visible + span{outline:2px solid var(--accent);outline-offset:2px}
   .survey .thanks{display:none;color:var(--up);font-weight:600;font-size:14px;margin:8px 0 0}
 
-  /* HERO CARD (Beispiel-Mail) */
+  /* HERO CARD (Beispiel-Briefing) */
   .card{background:var(--surface);color:var(--text);border-radius:16px;
     box-shadow:0 24px 60px -24px rgba(2,8,23,.6);overflow:hidden;border:1px solid var(--line);}
   .card .chd{background:var(--hero);padding:14px 16px;color:#fff;display:flex;justify-content:space-between;align-items:flex-start;gap:10px}
@@ -159,8 +155,10 @@
   .card .ex{font-family:var(--f-mono);font-size:10px;color:#94a3b8;border:1px solid #334155;border-radius:999px;padding:2px 8px;white-space:nowrap}
   .sigs{padding:12px 16px 4px;}
   .sigs .lbl{font-family:var(--f-mono);font-size:10.5px;font-weight:700;letter-spacing:.1em;color:var(--accent-ink);margin:0 0 8px;text-transform:uppercase}
+  .sigs .lbl.l2{margin-top:12px}
   .sig{border:1px solid var(--line);border-radius:10px;padding:10px 12px;margin-bottom:8px;}
   .sig.ok{background:var(--up-soft);border-color:color-mix(in srgb,var(--up) 30%, var(--line))}
+  .sig.bad{background:var(--down-soft);border-color:color-mix(in srgb,var(--down) 30%, var(--line))}
   .sig.warn{background:var(--amber-soft);border-color:color-mix(in srgb,var(--amber) 35%, var(--line))}
   .sig .top{display:flex;justify-content:space-between;gap:10px;align-items:baseline}
   .sig .ev{font-size:13.5px;font-weight:600;margin-top:2px}
@@ -173,6 +171,8 @@
     background:var(--accent-soft);color:var(--accent-ink);font-family:var(--f-mono);}
   .qrow{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;padding:11px 16px;border-top:1px solid var(--line);}
   .qrow .sub{margin-top:4px;display:flex;align-items:center;gap:7px;flex-wrap:wrap;font-size:12.5px;color:var(--muted)}
+  .qrow.conf{align-items:center;background:var(--surface-2);font-size:13px;}
+  .qrow.conf .react{white-space:nowrap}
   .chg{font-family:var(--f-mono);font-weight:600;white-space:nowrap;}
 
   /* SECTIONS */
@@ -180,17 +180,8 @@
   section.alt{background:var(--surface-2);border-block:1px solid var(--line);}
   .kicker{font-family:var(--f-mono);text-transform:uppercase;letter-spacing:.16em;font-size:11px;color:var(--accent-ink);margin:0 0 12px;}
   .band h2{font-size:clamp(24px,3.2vw,34px);font-weight:700;max-width:24ch;}
+  .band h2.wide{max-width:32ch;}
   .band .intro{color:var(--muted);margin:14px 0 0;max-width:62ch;font-size:16px;}
-
-  /* CONTRAST */
-  .vs{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:36px;}
-  .vs .col{border-radius:var(--radius);padding:22px;border:1px solid var(--line);background:var(--surface);}
-  .vs .col.them{background:transparent;border-style:dashed}
-  .vs .col h3{font-size:16px;margin-bottom:10px}
-  .vs ul{margin:0;padding-left:18px;color:var(--muted);font-size:14.5px}
-  .vs li{margin:5px 0}
-  .vs .col.us{border-color:color-mix(in srgb,var(--accent) 45%, var(--line));box-shadow:0 0 0 1px color-mix(in srgb,var(--accent) 20%, transparent) inset}
-  .vs .col.us ul{color:var(--text)}
 
   /* FEATURES */
   .feats{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:18px;margin-top:40px;}
@@ -204,29 +195,19 @@
     color:var(--accent-ink);background:var(--accent-soft);border-radius:999px;padding:3px 8px;}
   .tag.core{color:#fff;background:var(--accent)}
 
+  /* BIBLIOTHEK */
+  .lib{margin-top:28px;background:var(--surface);border:1px solid color-mix(in srgb,var(--accent) 40%, var(--line));
+    border-radius:var(--radius);padding:20px 22px;box-shadow:0 0 0 1px color-mix(in srgb,var(--accent) 18%, transparent) inset;}
+  .lib p{margin:0;}
+  .lib .l1{font-family:var(--f-display);font-weight:700;font-size:18px;}
+  .lib .l2{color:var(--muted);font-size:14.5px;margin-top:6px;}
+
   /* STEPS */
   .steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:18px;margin-top:40px;}
   .step{padding:24px 22px;border-radius:var(--radius);background:var(--surface);border:1px solid var(--line);}
   .step .n{font-family:var(--f-mono);font-size:13px;font-weight:600;color:#fff;background:var(--hero);width:30px;height:30px;border-radius:8px;display:grid;place-items:center;margin-bottom:14px;}
   .step h3{font-size:16px;font-weight:700;}
   .step p{color:var(--muted);font-size:14px;margin:8px 0 0;}
-
-  /* PRICING */
-  .plans{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:40px;align-items:stretch}
-  .plan{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:26px;display:flex;flex-direction:column;}
-  .plan.plus{border-color:color-mix(in srgb,var(--accent) 50%, var(--line));box-shadow:0 0 0 1px color-mix(in srgb,var(--accent) 25%, transparent) inset}
-  .plan h3{font-size:19px}
-  .price{font-family:var(--f-display);font-weight:800;font-size:30px;margin:10px 0 2px}
-  .price small{font-family:var(--f-body);font-weight:500;font-size:14px;color:var(--muted)}
-  .plan .pn{color:var(--muted);font-size:13.5px;margin:0}
-  .plan ul{list-style:none;padding:0;margin:18px 0 22px;display:flex;flex-direction:column;gap:9px;font-size:14.5px}
-  .plan li{display:flex;gap:9px;align-items:flex-start}
-  .plan li::before{content:"";width:16px;height:16px;flex:none;margin-top:3px;border-radius:50%;
-    background:var(--accent-soft) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M4.5 8.2l2.3 2.3 4.7-5' fill='none' stroke='%232563eb' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/16px no-repeat}
-  .plan .act{margin-top:auto;display:flex;flex-direction:column;gap:8px}
-  .eb{border:1px dashed color-mix(in srgb,var(--accent) 45%, var(--line));background:var(--accent-soft);border-radius:10px;padding:10px 12px;font-size:13.5px;color:var(--text)}
-  .eb b{color:var(--accent-ink)}
-  .fine2{color:var(--muted);font-size:12.5px;margin:14px 0 0}
 
   /* FAQ */
   .faq{margin-top:32px;display:flex;flex-direction:column;gap:10px;max-width:780px}
@@ -243,6 +224,9 @@
   .final h2{color:#fff;font-size:clamp(24px,3.2vw,32px);max-width:20ch}
   .final p{color:#cdd6e4;margin:12px 0 0;max-width:46ch}
   .final .signup{margin-top:0}
+  .final .done p{color:var(--muted);max-width:none}
+  .final .done .survey .ql{color:var(--text)}
+  .final .loginlink{margin-top:16px}
 
   footer{border-top:1px solid var(--line);margin-top:8px;padding-block:34px calc(34px + env(safe-area-inset-bottom,0px));}
   .foot{display:flex;flex-wrap:wrap;gap:16px 28px;align-items:center;justify-content:space-between;}
@@ -254,12 +238,13 @@
 
   @media (max-width:820px){
     .hero .grid{grid-template-columns:1fr;gap:34px;padding-block:40px 50px;}
-    .vs,.plans,.final{grid-template-columns:1fr;}
+    .final{grid-template-columns:1fr;}
   }
   @media (max-width:440px){
     .signup .fr{flex-direction:column}
     .signup .btn{width:100%}
     .nav .login{display:none}
+    .nav .btn{padding:10px 12px;font-size:13.5px}
   }
   @media (prefers-reduced-motion:no-preference){ .btn,.foot nav a,.chips span{transition:all .15s ease;} }
   @media (prefers-reduced-motion:reduce){ html{scroll-behavior:auto} }
@@ -275,73 +260,79 @@
       Portiqo
     </a>
     <div class="links">
-      <a class="login" href="https://portfolio-canvas-ten.vercel.app">Login</a>
-      <a class="btn btn-primary" href="#warteliste" data-track="nav_cta">Warteliste</a>
+      <a class="login" href="https://app.portiqo.ai">Login</a>
+      <a class="btn btn-primary" href="#beta" data-track="nav_cta">Beta-Zugang anfragen</a>
     </div>
   </div>
 </header>
 
-<section class="hero" id="warteliste">
+<section class="hero" id="beta">
+  <span id="warteliste"></span><!-- Alt-Anker, falls ältere Links auf #warteliste zeigen -->
   <div class="wrap grid">
     <div>
-      <span class="badge"><span class="dot d-g"></span> Early Access · Start ab November</span>
-      <p class="eyebrow va">Ereignis-Monitoring für deine Aktien</p>
-      <p class="eyebrow vb">Dein Morgen-Briefing</p>
-      <p class="eyebrow vc">Portfolio-Monitoring</p>
-      <h1 class="va">Worauf es bei deinen Aktien ankommt – und wann es so weit ist.</h1>
-      <h1 class="vb">Dein Depot. Jeden Morgen auf den Punkt.</h1>
-      <h1 class="vc">Wissen, was zählt. Rechtzeitig handeln. Ruhig schlafen.</h1>
-      <p class="lead va">Portiqo legt für jede deiner Aktien fest, welche Ereignisse über die Investment-These entscheiden – Quartalszahlen, Prognosen, Produktstarts – und prüft sie automatisch zum Termin. Tritt etwas ein, steht es am nächsten Morgen in deinem Postfach.</p>
-      <p class="lead vb">Vor Börsenstart in deinem Postfach: was sich bei deinen Aktien getan hat, warum – und ob es deine These berührt. Recherchiert, per Ampel eingeordnet, in wenigen Minuten gelesen.</p>
-      <p class="lead vc">Portiqo behält deine Aktien für dich im Blick: Es legt fest, worauf es bei jeder ankommt, prüft das automatisch und meldet sich, wenn es darauf ankommt. Kein ständiges Nachschauen, keine Nachrichtenflut.</p>
+      <span class="badge"><span class="dot d-g"></span> Private Beta · Zugang in Wellen</span>
+      <h1>Deine Aktien unter ständiger Beobachtung.</h1>
+      <p class="lead">Für jede Aktie hält Portiqo fest, woran deine These hängt – und prüft es laufend. Was sich bewegt, steht am nächsten Morgen mit Quelle in deinem Postfach.</p>
+      <p class="tagline">Wissen, was zählt. Rechtzeitig handeln. Ruhig schlafen.</p>
 
       <form class="signup" data-form="hero" novalidate>
-        <p class="eb-flag"><span class="dot d-b"></span> <span><b>Early-Bird vorgemerkt</b> – unverbindlich, 69 €/Jahr im ersten Jahr.</span></p>
         <div class="fr">
           <label class="hp" aria-hidden="true">Firma <input type="text" name="company" tabindex="-1" autocomplete="off"></label>
           <input type="email" name="email" required placeholder="deine@email.de" autocomplete="email" aria-label="E-Mail-Adresse">
-          <button class="btn btn-primary" type="submit">Auf die Warteliste</button>
+          <button class="btn btn-primary" type="submit">Beta-Zugang anfragen</button>
         </div>
         <p class="err" role="alert"></p>
-        <p class="hint">Kostenlos und unverbindlich. Du bekommst eine Bestätigungsmail und danach nur Nachrichten zum Start von Portiqo. Abmeldung jederzeit. <a href="/privacy#warteliste">Datenschutz</a></p>
+        <p class="hint">Du bekommst eine Bestätigungsmail. Danach nur Infos zum Beta-Zugang. <a href="/privacy#beta">Datenschutz</a></p>
       </form>
       <div class="done" aria-live="polite"></div>
+      <p class="loginlink">Schon dabei? <a href="https://app.portiqo.ai">Zum Login →</a></p>
 
       <div class="trust">
-        <span><span class="dot d-b"></span> Aktien & ETFs weltweit</span>
+        <span><span class="dot d-b"></span> Aktien &amp; ETFs weltweit</span>
         <span><span class="dot d-g"></span> Kein Depotzugang nötig</span>
         <span><span class="dot d-y"></span> Daten in der EU</span>
+        <span><span class="dot d-r"></span> Keine Anlageberatung</span>
       </div>
     </div>
 
     <div class="cardwrap">
-      <div class="card" role="img" aria-label="Beispiel einer Portiqo-Morgen-Mail mit zwei Signalen aus dem Ereignis-Monitoring und einer Kursbewegung mit Nachricht">
+      <div class="card" role="img" aria-label="Beispiel eines Portiqo-Morgen-Briefings mit einem erreichten Zielkurs, zwei Thesen-Signalen, einer Kursbewegung gegen den Index und der Frage, ob eine alte Entscheidung noch gültig ist">
         <div class="chd">
           <div>
             <div class="k">PORTIQO · MORGEN-BRIEFING</div>
             <div class="t">Dienstag, 6:15 Uhr</div>
           </div>
-          <span class="ex">Beispiel</span>
+          <span class="ex">Beispiel · illustrativ</span>
         </div>
         <div class="sigs">
-          <p class="lbl">⚑ 2 Signale aus deinem Monitoring</p>
+          <p class="lbl">🎯 Zielkurs erreicht</p>
+          <div class="sig warn">
+            <div class="top"><span class="tk">ASML</span><span class="res" style="color:var(--amber)">598 € · Ziel 600 €</span></div>
+            <div class="ev">ASML fiel auf 598 € – dein Ziel von 600 € ist erreicht.</div>
+            <div class="nx"><span class="react">✏️ Reagieren</span> · aktuell <span class="pill">BUY</span> · 6 T</div>
+          </div>
+          <p class="lbl l2">⚑ Thesen-Signale</p>
           <div class="sig ok">
             <div class="top"><span class="tk">SAP</span><span class="res up">▲ eingetreten</span></div>
-            <div class="ev">Cloud-Backlog wächst im Quartal um mindestens 25 %</div>
-            <div class="nx">Vorschlag: These bestätigt · HOLD <span class="react">Status setzen ↗</span></div>
+            <div class="ev">Cloud-Backlog wächst über 25 %</div>
+            <div class="nx">Quelle: Q3-Bericht, 21.10. <span class="react">✓ abhaken</span></div>
           </div>
-          <div class="sig warn">
-            <div class="top"><span class="tk">ASML</span><span class="res" style="color:var(--amber)">● Regel erreicht</span></div>
-            <div class="ev">Kurs unter deiner Einstiegsmarke von 600 €</div>
-            <div class="nx">Deine Regel · Vorschlag: Einstieg prüfen <span class="react">Notiz ↗</span></div>
+          <div class="sig bad">
+            <div class="top"><span class="tk">Beispiel-Titel</span><span class="res down">▼ Warnung</span></div>
+            <div class="ev">Prognose gesenkt</div>
+            <div class="nx">Quelle ↗ <span class="react">✓ abhaken</span></div>
           </div>
         </div>
         <div class="qrow">
           <div>
             <span class="tk">ISRG</span><span class="nm">Intuitive Surgical</span>
-            <div class="sub"><span class="dot d-g"></span> Ampel grün · Nachricht zur Kursbewegung</div>
+            <div class="sub">vs. Nasdaq +2,1 Pkt. · eine Meldung dazu</div>
           </div>
           <div class="chg up">+2,6 %</div>
+        </div>
+        <div class="qrow conf">
+          <span>BUY seit 94 Tagen – noch gültig?</span>
+          <span class="react">✓ Bestätigen</span>
         </div>
       </div>
     </div>
@@ -356,18 +347,18 @@
     <div class="beats">
       <div class="beat">
         <p class="bn">01</p>
-        <h3>Wissen, was zählt</h3>
-        <p>Pro Aktie die drei Ereignisse, die über deine Investment-These entscheiden – mit Termin und möglichem Ausgang. Statt hundert Meldungen nur das, was wirklich etwas bewegt.</p>
+        <h3>Wissen, was zählt.</h3>
+        <p>Zu jeder Aktie stehen die Punkte, an denen deine These hängt: Berichte, Prognosen, Produktstarts, Marktanteile, Zinsen. Mit Termin und was passieren muss.</p>
       </div>
       <div class="beat">
         <p class="bn">02</p>
-        <h3>Rechtzeitig handeln</h3>
-        <p>Portiqo prüft zum Termin, mit Quelle. Tritt etwas ein, steht es am nächsten Morgen vor Börsenstart ganz oben in deinem Briefing – mit Vorschlag für den nächsten Schritt.</p>
+        <h3>Rechtzeitig handeln.</h3>
+        <p>Portiqo prüft laufend, nicht nur am Stichtag. Eingetretenes kommt vor Börsenstart mit Quelle und Vorschlag für deinen nächsten Schritt.</p>
       </div>
       <div class="beat">
         <p class="bn">03</p>
-        <h3>Ruhig schlafen</h3>
-        <p>Kein ständiges Nachschauen, keine Nachrichtenflut. An ruhigen Tagen reicht ein kurzer Blick – und wenn etwas passiert, erfährst du es, ohne danach suchen zu müssen.</p>
+        <h3>Ruhig schlafen.</h3>
+        <p>Kein ständiges Nachschauen, keine Nachrichtenflut. Eine Mail am Morgen – oder eine pro Woche.</p>
       </div>
     </div>
   </div>
@@ -380,28 +371,39 @@
     <div class="feats">
       <div class="feat hi">
         <div class="fi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l8 4v5c0 4.4-3.4 8.3-8 9-4.6-.7-8-4.6-8-9V7l8-4Z"/><path d="M8.5 12l2.4 2.4L15.5 10"/></svg></div>
-        <h3>Ereignis-Monitoring</h3>
-        <p>Zu jeder Aktie die Ereignisse, die über die These entscheiden – mit Termin und möglichem Ausgang. Portiqo prüft sie automatisch und hält fest, was eingetreten ist.</p>
+        <h3>Thesen-Monitoring</h3>
+        <p>Prüfpunkte je Aktie aus der Analyse, laufend gegen Berichte und Nachrichten geprüft. Eingetreten, verfehlt oder offen – du siehst es mit Beleg.</p>
       </div>
       <div class="feat">
-        <div class="fi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6h16M4 12h10M4 18h7"/></svg></div>
+        <div class="fi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg></div>
         <h3>Morgen-Briefing</h3>
-        <p>An jedem Börsentag vor dem Start: zuerst deine Signale, dann die Aktien, die sich deutlich bewegt haben – mit der Nachricht dahinter, per Ampel eingeordnet.</p>
+        <p>Jeden Börsentag vor dem Start: Signale, Zielkurse, auffällige Bewegungen gegen den Index. Auf Wunsch wöchentlich.</p>
       </div>
       <div class="feat">
-        <div class="fi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 21v-7m0-4V3m8 18v-9m0-4V3m8 18v-5m0-4V3M1 14h6m2-6h6m2 8h6"/></svg></div>
-        <h3>Eigene Regeln</h3>
-        <p>Einstiegskurs, Bewertung, Zinsen, Kreditspreads oder eine eigene Recherche-Frage: Du bestimmst, worauf Portiqo achtet – und wie oft.</p>
+        <div class="fi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1"/></svg></div>
+        <h3>Zielkurs &amp; Wiedervorlage</h3>
+        <p>Kaufzone, Verkaufszone oder „parken bis …“: per Datum oder Kurs. Portiqo meldet sich, wenn es so weit ist.</p>
+      </div>
+      <div class="feat">
+        <div class="fi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 4h11a3 3 0 0 1 3 3v13H8a3 3 0 0 1-3-3V4Z"/><path d="M9 9h6M9 13h4"/></svg></div>
+        <h3>Dein Entscheidungsjournal</h3>
+        <p>Jeder Titel trägt deinen nächsten Schritt (BUY, HOLD, PARK …) mit Datum. Alte Entscheidungen fallen auf; ein Klick bestätigt oder ändert sie – direkt aus der Mail.</p>
+      </div>
+      <div class="feat">
+        <div class="fi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="16" height="16" rx="3"/><path d="M8.5 12.5l2.5 2.5 4.5-5"/></svg></div>
+        <h3>Abhaken statt Vergessen</h3>
+        <p>Jedes Signal landet in „To be checked“ und erst nach deinem Haken im Archiv.</p>
       </div>
       <div class="feat">
         <div class="fi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19V5m0 14h16M8 15l3-4 3 2 4-6"/></svg></div>
-        <h3>Aktienanalysen</h3>
-        <p>Die Grundlage: je Aktie eine strukturierte Analyse mit 12 Abschnitten, 7 Scores, Szenarien und Bewertungsband. Mit Hinweis, wenn nach neuen Zahlen ein Update fällig ist.</p>
+        <h3>Aktien- und ETF-Analysen</h3>
+        <p>Die Grundlage des Monitorings – mit Prüfpunkten statt nur einem Fazit. Mehr dazu direkt darunter.</p>
       </div>
       <div class="feat">
-        <div class="fi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h16v11H7l-3 3V5Z"/><path d="M8.5 10.5h7M8.5 13h4"/></svg></div>
-        <h3>Reagieren aus der Mail</h3>
-        <p>Status, Zielkurs oder Notiz direkt im Briefing setzen. Jede Entscheidung wird festgehalten – so siehst du später, was du wann und warum getan hast.</p>
+        <div class="fi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 21v-7m0-4V3m8 18v-9m0-4V3m8 18v-5m0-4V3M1 14h6m2-6h6m2 8h6"/></svg></div>
+        <span class="tag">Für Fortgeschrittene · auf Anfrage</span>
+        <h3>Eigene Thesen</h3>
+        <p>Frag die Analyse im Chat, denk eine These durch und lass Portiqo eigene Regeln überwachen: Einstiegskurs, Bewertung, Zinsen, Credit Spreads oder eine eigene Recherchefrage.</p>
       </div>
     </div>
   </div>
@@ -409,53 +411,47 @@
 
 <section class="band">
   <div class="wrap">
-    <p class="kicker">So funktioniert's</p>
-    <h2>In drei Schritten zum ersten Signal.</h2>
-    <div class="steps">
-      <div class="step"><div class="n">1</div><h3>Aktien auswählen oder importieren</h3><p>Titel einzeln suchen – oder mit Plus den Depot-Export (CSV) deines Brokers hochladen, Portiqo ordnet die Positionen selbst zu. Kein Depotzugang, keine Kontodaten.</p></div>
-      <div class="step"><div class="n">2</div><h3>Portiqo setzt die Wegmarken</h3><p>Pro Aktie die entscheidenden Ereignisse mit Termin und möglichem Ausgang – abgeleitet aus einer strukturierten Analyse.</p></div>
-      <div class="step"><div class="n">3</div><h3>Morgens entscheiden</h3><p>Tritt etwas ein, steht es ganz oben in deinem Briefing. Du reagierst mit einem Klick – oder lässt es bewusst laufen.</p></div>
+    <p class="kicker">Die Analysen</p>
+    <h2 class="wide">Analysen gibt es viele. Unsere sagen dir, wann es Zeit ist zu handeln.</h2>
+    <p class="intro">Jede Portiqo-Analyse endet nicht mit einem Fazit, sondern mit Prüfpunkten: was passieren muss, bis wann – und was es für deine Position heißt. Tritt es ein, steht es am nächsten Morgen in deinem Postfach.</p>
+    <div class="feats">
+      <div class="feat hi">
+        <h3>Wenn – dann.</h3>
+        <p>Jeder Prüfpunkt hat zwei Ausgänge: übertrifft der Bericht die Schwelle, spricht das fürs Aufstocken; verfehlt er sie, für Überdenken. Du weißt vorher, worauf du achtest.</p>
+      </div>
+      <div class="feat">
+        <h3>Signal mit Vorschlag.</h3>
+        <p>Ist es so weit, kommt das Ergebnis mit Quelle und einem Vorschlag für deinen nächsten Schritt.</p>
+      </div>
+      <div class="feat">
+        <h3>Ein Klick aus der Mail.</h3>
+        <p>Next Step setzen, Zielkurs anpassen, parken oder abhaken – direkt im Briefing.</p>
+      </div>
+      <div class="feat">
+        <h3>Zonen statt Bauchgefühl.</h3>
+        <p>Kaufzone, Verkaufszone und Szenarien werden täglich mit dem aktuellen Kurs gerechnet.</p>
+      </div>
+      <div class="feat">
+        <h3>Nichts veraltet unbemerkt.</h3>
+        <p>Nach jedem Quartalsbericht wird die Analyse fällig; alte Entscheidungen fallen auf und lassen sich mit einem Klick bestätigen.</p>
+      </div>
+    </div>
+    <div class="lib">
+      <p class="l1">Über 100 Aktien und ETFs sind fertig analysiert – jede Woche kommen neue dazu.</p>
+      <p class="l2">Deine Aktie ist noch nicht dabei? Ein Klick, und sie steht auf der Liste.</p>
     </div>
   </div>
 </section>
 
-<section class="band alt" id="preise">
+<section class="band alt">
   <div class="wrap">
-    <p class="kicker">Preise</p>
-    <h2>Kostenlos starten. Upgraden, wenn dein Depot wächst.</h2>
-    <div class="plans">
-      <div class="plan">
-        <h3>Free</h3>
-        <div class="price">0 € <small>dauerhaft</small></div>
-        <p class="pn">Für deine wichtigsten Titel.</p>
-        <ul>
-          <li>Bis zu 5 Aktien</li>
-          <li>Ereignis-Monitoring mit Signalen</li>
-          <li>Briefing täglich oder wöchentlich</li>
-          <li>Reagieren aus der Mail</li>
-          <li>Alle vorhandenen Analysen lesen</li>
-        </ul>
-        <div class="act"><a class="btn btn-line" href="#warteliste" data-track="plan_free">Auf die Warteliste</a></div>
-      </div>
-      <div class="plan plus">
-        <h3>Plus</h3>
-        <div class="price">9 € <small>/ Monat (geplant)</small></div>
-        <p class="pn">Für dein ganzes Depot – und deine eigenen Ideen.</p>
-        <ul>
-          <li>Unbegrenzt viele Aktien</li>
-          <li>Ganzes Depot per CSV importieren</li>
-          <li>Eigene Regeln: Einstiegskurs, Bewertung, Makro, Recherche</li>
-          <li>Neue Analysen auf Anfrage</li>
-          <li>Analyse-Update auf Knopfdruck</li>
-          <li>Signal-Historie deiner Entscheidungen</li>
-        </ul>
-        <div class="act">
-          <div class="eb"><b>Early-Bird:</b> 69 €/Jahr im ersten Jahr für die ersten Nutzer. Unverbindlich vormerken – bezahlt wird erst, wenn du dich nach dem Start dafür entscheidest.</div>
-          <button class="btn btn-primary" type="button" data-earlybird>Early-Bird vormerken</button>
-        </div>
-      </div>
+    <p class="kicker">So funktioniert's</p>
+    <h2>In drei Schritten zum ersten Signal.</h2>
+    <div class="steps">
+      <div class="step"><div class="n">1</div><h3>Aktien wählen oder importieren</h3><p>Aus der Bibliothek, per Suche oder als CSV aus deinem Broker. Kein Depotzugang.</p></div>
+      <div class="step"><div class="n">2</div><h3>Portiqo setzt die Prüfpunkte</h3><p>Aus der Analyse: woran die These hängt und was passieren muss.</p></div>
+      <div class="step"><div class="n">3</div><h3>Morgens entscheiden</h3><p>Reagieren, bestätigen, abhaken. Oder einfach laufen lassen.</p></div>
     </div>
-    <p class="fine2">Preise zum Start, Änderungen vorbehalten. Alle Preise inkl. MwSt.</p>
   </div>
 </section>
 
@@ -464,13 +460,14 @@
     <p class="kicker">Fragen</p>
     <h2>Häufige Fragen</h2>
     <div class="faq">
-      <details><summary>Was ist anders als Kursalarme in meiner Broker-App?</summary><p>Ein Kursalarm sagt dir, dass sich der Kurs bewegt hat. Portiqo sagt dir, ob eingetreten ist, worauf deine Investment-These baut – Zahlen, Prognosen, Produktstarts – mit Quelle und Vorschlag für den nächsten Schritt.</p></details>
-      <details><summary>Wie oft meldet sich Portiqo?</summary><p>So oft, wie du willst: jeden Börsentag vor Handelsbeginn oder einmal pro Woche als kompakter Überblick am Wochenende. Keine Push-Nachrichten zwischendurch, kein Ticker. Was zählt, steht immer oben.</p></details>
-      <details><summary>Ist Portiqo Anlageberatung?</summary><p>Nein. Portiqo recherchiert, ordnet ein und erinnert dich an das, was du selbst festgelegt hast. Kauf- und Verkaufsentscheidungen triffst du. Alle Inhalte dienen ausschließlich der Information.</p></details>
-      <details><summary>Welche Aktien kann ich beobachten?</summary><p>Praktisch jede börsennotierte Aktie und jeden ETF – vom DAX-Wert bis zum US-Nebenwert. Kurse und Nachrichten laufen für jeden Titel sofort. Für die Ereignis-Prüfung braucht Portiqo eine Analyse der Aktie: Über 100 sind fertig, weitere entstehen laufend, und deine Titel kommen auf die Liste.</p></details>
-      <details><summary>Muss ich mein Depot verbinden?</summary><p>Nein. Du wählst deine Aktien aus – mit Plus lädst du alternativ den CSV-Export deines Brokers hoch. Portiqo braucht keinen Zugriff auf dein Depot und keine Kontodaten.</p></details>
-      <details><summary>Wann geht es los?</summary><p>Wir öffnen ab November 2026 in Wellen. Wer auf der Warteliste steht, bekommt zuerst Zugang – Early-Bird-Vormerkungen vorneweg.</p></details>
-      <details><summary>Was passiert mit meiner E-Mail-Adresse?</summary><p>Wir nutzen sie nur, um dich über den Start von Portiqo zu informieren und dir den Zugang zu schicken. Keine Weitergabe, Abmeldung jederzeit über den Link in jeder Mail. Details in der <a href="/privacy#warteliste">Datenschutzerklärung</a>.</p></details>
+      <details><summary>Was unterscheidet Portiqo vom Kursalarm in meiner Broker-App?</summary><p>Ein Kursalarm sagt dir, <em>dass</em> sich der Kurs bewegt. Portiqo sagt dir, ob das eingetreten ist, worauf deine These baut – mit Quelle und Vorschlag für den nächsten Schritt. Zielkurse gibt's trotzdem.</p></details>
+      <details><summary>Wie oft meldet sich Portiqo?</summary><p>Einmal am Morgen vor Börsenstart oder einmal pro Woche. Keine Push-Nachrichten zwischendurch.</p></details>
+      <details><summary>Ist das Anlageberatung?</summary><p>Nein. Portiqo recherchiert, prüft und ordnet ein. Kauf- und Verkaufsentscheidungen triffst du.</p></details>
+      <details><summary>Welche Aktien kann ich beobachten?</summary><p>Praktisch jede börsennotierte Aktie und jeden ETF. Für das Thesen-Monitoring braucht es eine Analyse – viele sind fertig, weitere kannst du anfragen.</p></details>
+      <details><summary>Muss ich mein Depot verbinden?</summary><p>Nein. Auswahl per Hand oder CSV.</p></details>
+      <details><summary>Wie komme ich in die Beta?</summary><p>Zugang anfragen. Wir öffnen in Wellen und melden uns per Mail.</p></details>
+      <details><summary>In welcher Sprache?</summary><p>Briefing und Analysen sind auf Deutsch, die App-Oberfläche ist derzeit auf Englisch.</p></details>
+      <details><summary>Was passiert mit meiner E-Mail?</summary><p>Nur für den Beta-Zugang und Infos zum Start, keine Weitergabe, Abmeldelink in jeder Mail. Details in der <a href="/privacy#beta">Datenschutzerklärung</a>.</p></details>
     </div>
   </div>
 </section>
@@ -479,23 +476,23 @@
   <div class="wrap">
     <div class="final">
       <div>
-        <h2 class="va">Lass Portiqo auf deine Aktien aufpassen.</h2>
-        <h2 class="vb">Starte jeden Börsentag mit Klarheit.</h2>
-        <h2 class="vc">Weniger nachschauen. Ruhiger investieren.</h2>
-        <p>Trag dich ein und sichere dir einen frühen Platz. Wir öffnen ab November in Wellen – wer auf der Liste steht, ist zuerst dran.</p>
+        <h2>Lass Portiqo auf deine Aktien aufpassen.</h2>
+        <p>Wir öffnen in Wellen und melden uns per Mail.</p>
       </div>
       <div>
         <form class="signup" data-form="final" novalidate>
-          <p class="eb-flag"><span class="dot d-b"></span> <span><b>Early-Bird vorgemerkt</b> – unverbindlich, 69 €/Jahr im ersten Jahr.</span></p>
+          <label class="hp" aria-hidden="true">Firma <input type="text" name="company" tabindex="-1" autocomplete="off"></label>
+          <label class="wl" for="watch-final">Welche Aktien willst du beobachten? (optional)</label>
+          <input class="watch" id="watch-final" type="text" name="watch" maxlength="300" placeholder="z. B. ASML, SAP" autocomplete="off">
           <div class="fr">
-            <label class="hp" aria-hidden="true">Firma <input type="text" name="company" tabindex="-1" autocomplete="off"></label>
             <input type="email" name="email" required placeholder="deine@email.de" autocomplete="email" aria-label="E-Mail-Adresse">
-            <button class="btn btn-primary" type="submit">Eintragen</button>
+            <button class="btn btn-primary" type="submit">Beta-Zugang anfragen</button>
           </div>
           <p class="err" role="alert"></p>
-          <p class="hint">Bestätigungsmail, danach nur Nachrichten zum Start. Abmeldung jederzeit. <a href="/privacy#warteliste">Datenschutz</a></p>
+          <p class="hint">Du bekommst eine Bestätigungsmail. Danach nur Infos zum Beta-Zugang. <a href="/privacy#beta">Datenschutz ↗</a></p>
         </form>
         <div class="done" aria-live="polite"></div>
+        <p class="loginlink">Schon dabei? <a href="https://app.portiqo.ai">Zum Login →</a></p>
       </div>
     </div>
   </div>
@@ -508,9 +505,8 @@
       Portiqo
     </span>
     <nav>
-      <a href="#warteliste">Warteliste</a>
-      <a href="#preise">Preise</a>
-      <a href="https://portfolio-canvas-ten.vercel.app">Login für Nutzer</a>
+      <a href="#beta">Beta-Zugang</a>
+      <a href="https://app.portiqo.ai">Login</a>
       <a href="/privacy">Datenschutz &amp; Impressum</a>
       <a href="mailto:info@portiqo.ai">Kontakt</a>
     </nav>
@@ -524,8 +520,6 @@
   var qs = new URLSearchParams(location.search);
   var utm = {};
   ['utm_source','utm_medium','utm_campaign','utm_content','utm_term'].forEach(function(k){ if (qs.get(k)) utm[k] = qs.get(k).slice(0,100); });
-  var earlyBird = false;
-  var submitted = false;
 
   function track(ev){
     try {
@@ -545,18 +539,6 @@
     inp.addEventListener('focus', function(){ if (!started) { started = true; track('form_start'); } });
   });
 
-  document.querySelectorAll('[data-earlybird]').forEach(function(b){
-    b.addEventListener('click', function(){
-      earlyBird = true;
-      track('earlybird_click');
-      document.querySelectorAll('.eb-flag').forEach(function(f){ f.classList.add('on'); });
-      if (submitted) { sendSurvey({ early_bird: 'ja' }); return; }
-      var hero = document.querySelector('[data-form="hero"]');
-      hero.scrollIntoView({ block: 'center' });
-      setTimeout(function(){ var i = hero.querySelector('input[type=email]'); if (i) i.focus({ preventScroll: true }); }, 350);
-    });
-  });
-
   var token = null;
 
   function surveyHtml(){
@@ -567,14 +549,13 @@
     }
     return '' +
       '<h3>Fast geschafft – bitte bestätige deine E-Mail.</h3>' +
-      '<p>Wir haben dir einen Link geschickt. Erst nach dem Klick stehst du auf der Liste.</p>' +
+      '<p>Wir haben dir einen Link geschickt. Erst nach dem Klick ist deine Anfrage gültig.</p>' +
       '<form class="survey">' +
-        '<p class="ql" style="margin-bottom:12px">Optional: 5 kurze Fragen, damit wir Portiqo passend für dich bauen.</p>' +
+        '<p class="ql" style="margin-bottom:12px">Optional: 4 kurze Fragen, damit wir Portiqo passend für dich bauen.</p>' +
         '<div class="q"><p class="ql">Wie viele Einzelaktien hast du im Depot?</p>' + chips('stocks', ['keine','1–5','6–15','16–30','über 30']) + '</div>' +
         '<div class="q"><p class="ql">Was würdest du zuerst nutzen?</p>' + chips('first', ['Ereignis-Monitoring','Morgen-Briefing','Analysen','Eigene Regeln']) + '</div>' +
         '<div class="q"><p class="ql">Wie oft möchtest du von Portiqo hören?</p>' + chips('cadence', ['jeden Börsentag','einmal pro Woche','nur bei Signalen']) + '</div>' +
         '<div class="q"><p class="ql">Was nutzt du heute schon? (mehrere möglich)</p>' + chips('tools', ['Parqet','getquin','Finanzfluss Copilot','Excel','App vom Broker','nichts','anderes'], true) + '</div>' +
-        '<div class="q"><p class="ql">Wäre Plus für 69 €/Jahr als Early-Bird interessant?</p>' + chips('early_bird', ['ja','vielleicht','nein']) + '</div>' +
         '<button class="btn btn-primary" type="submit">Antworten senden</button>' +
         '<p class="thanks">Danke! Das hilft uns sehr.</p>' +
       '</form>';
@@ -591,12 +572,11 @@
     var box = container;
     box.innerHTML = surveyHtml();
     box.classList.add('on');
-    if (earlyBird) { var r = box.querySelector('input[name=early_bird][value=ja]'); if (r) r.checked = true; }
     var sf = box.querySelector('form.survey');
     sf.addEventListener('submit', function(e){
       e.preventDefault();
       var data = {};
-      ['stocks','first','cadence','early_bird'].forEach(function(n){ var c = sf.querySelector('input[name=' + n + ']:checked'); if (c) data[n] = c.value; });
+      ['stocks','first','cadence'].forEach(function(n){ var c = sf.querySelector('input[name=' + n + ']:checked'); if (c) data[n] = c.value; });
       data.tools = Array.prototype.map.call(sf.querySelectorAll('input[name=tools]:checked'), function(c){ return c.value; });
       var btn = sf.querySelector('button'); btn.disabled = true;
       sendSurvey(data).then(function(){
@@ -614,16 +594,16 @@
       err.textContent = '';
       var email = form.querySelector('input[name=email]').value.trim();
       if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)) { err.textContent = 'Bitte gib eine gültige E-Mail-Adresse ein.'; return; }
+      var watchEl = form.querySelector('input[name=watch]');
       var btn = form.querySelector('button[type=submit]'); btn.disabled = true;
       fetch('/api/waitlist', { method: 'POST', headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ email: email, variant: V, early_bird: earlyBird, utm: utm,
+        body: JSON.stringify({ email: email, variant: V, utm: utm, watch: watchEl ? watchEl.value.trim().slice(0, 300) : '',
           form: form.getAttribute('data-form'), referrer: document.referrer ? document.referrer.slice(0, 200) : null,
           company: form.querySelector('input[name=company]').value }) })
         .then(function(r){ return r.json().then(function(j){ return { ok: r.ok, j: j }; }); })
         .then(function(res){
           btn.disabled = false;
           if (!res.ok || !res.j.ok) { err.textContent = (res.j && res.j.error) || 'Das hat nicht geklappt. Bitte versuch es noch einmal.'; return; }
-          submitted = true;
           token = res.j.token || null;
           showDone(form.nextElementSibling);
         })

@@ -1,9 +1,10 @@
-// POST /api/waitlist — Eintrag auf die Warteliste (Double-Opt-in).
-// Body: { email, variant, early_bird, utm{}, form, referrer, company(honeypot) }
+// POST /api/waitlist — Beta-Anfrage (Double-Opt-in; Tabelle marketing.waitlist, Bestandseinträge bleiben gültig).
+// Body: { email, variant, watch?, early_bird?, utm{}, form, referrer, company(honeypot) }
+// `watch` = freiwillige Angabe „Welche Aktien willst du beobachten?“ -> survey.watch (jsonb, keine Migration nötig).
 // Antwort: { ok:true, token } — token nur für den optionalen Fragebogen dieser Anmeldung.
 const L = require('./_lib');
 
-const CONSENT_TEXT = 'Warteliste Portiqo: E-Mails zum Start und Zugang; Abmeldung jederzeit (Stand 2026-10-11)';
+const CONSENT_TEXT = 'Beta-Zugang Portiqo: E-Mails zum Beta-Zugang und Start; Abmeldung jederzeit (Stand 2026-11-26)';
 const RESEND_AFTER_MIN = 10;
 
 module.exports = async function (req, res) {
@@ -16,7 +17,9 @@ module.exports = async function (req, res) {
     if (!L.EMAIL_RE.test(email)) return L.json(res, 400, { ok: false, error: 'Bitte gib eine gültige E-Mail-Adresse ein.' });
 
     const variant = ['a', 'b', 'c'].indexOf(b.variant) >= 0 ? b.variant : 'a';
-    const earlyBird = b.early_bird === true;
+    const earlyBird = b.early_bird === true; // v2-Seite sendet es nicht mehr; Alt-Clients bleiben gültig
+    const watch = L.str(b.watch, 300);
+    const watchJson = watch ? JSON.stringify({ watch: watch }) : null;
     const utm = {};
     if (b.utm && typeof b.utm === 'object') {
       ['utm_source', 'utm_medium', 'utm_campaign', 'utm_content', 'utm_term'].forEach(function (k) {
@@ -34,13 +37,15 @@ module.exports = async function (req, res) {
 
     if (rows.length === 0) {
       tok = L.token();
-      await sql`INSERT INTO marketing.waitlist (email, token, variant, early_bird, utm, form, referrer, consent_text, consent_at)
-                VALUES (${email}, ${tok}, ${variant}, ${earlyBird}, ${JSON.stringify(utm)}::jsonb, ${form}, ${referrer}, ${CONSENT_TEXT}, now())`;
+      await sql`INSERT INTO marketing.waitlist (email, token, variant, early_bird, utm, form, referrer, consent_text, consent_at, survey, survey_at)
+                VALUES (${email}, ${tok}, ${variant}, ${earlyBird}, ${JSON.stringify(utm)}::jsonb, ${form}, ${referrer}, ${CONSENT_TEXT}, now(),
+                        ${watchJson}::jsonb, ${watchJson ? new Date().toISOString() : null})`;
       sendNow = true;
     } else {
       const r = rows[0];
       tok = r.token;
       if (earlyBird) await sql`UPDATE marketing.waitlist SET early_bird = true WHERE id = ${r.id}`;
+      if (watchJson) await sql`UPDATE marketing.waitlist SET survey = COALESCE(survey, '{}'::jsonb) || ${watchJson}::jsonb, survey_at = now() WHERE id = ${r.id}`;
       if (!r.confirmed_at) {
         const last = r.last_mail_at ? new Date(r.last_mail_at).getTime() : 0;
         sendNow = Date.now() - last > RESEND_AFTER_MIN * 60 * 1000;

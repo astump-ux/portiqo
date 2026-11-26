@@ -70,7 +70,7 @@
 
 <main class="wrap">
   <h1>Datenschutz &amp; Impressum</h1>
-  <p class="updated">Stand: Oktober 2026</p>
+  <p class="updated">Stand: 26. November 2026</p>
 
   <h2>Impressum</h2>
   <div class="card">
@@ -99,54 +99,71 @@
 
   <h3>2. Welche Daten wir verarbeiten</h3>
   <ul>
-    <li><strong>Konto- und Kontaktdaten:</strong> deine E-Mail-Adresse (für Login per Magic-Link und den Versand des Newsletters).</li>
-    <li><strong>Portfolio-Daten:</strong> die von dir hinterlegten Titel sowie deine Eingaben dazu — Status (z. B. BUY/HOLD/SELL/PARK), Notizen, Zielkurse und Park-Fristen.</li>
-    <li><strong>Nutzungsdaten:</strong> technisch notwendige Server-Logs (z. B. Zeitpunkt des Zugriffs), die beim Betrieb der Anwendung anfallen.</li>
+    <li><strong>Konto- und Kontaktdaten:</strong> deine E-Mail-Adresse (für den Login per Magic-Link oder optionalem Passwort und den Versand des Briefings) und ein optionaler Anzeigename. Ein Passwort speichern wir ausschließlich als gesalzenen Hash (scrypt), nie im Klartext.</li>
+    <li><strong>Login-Versuche:</strong> E-Mail-Adresse, Zeitpunkt und Ergebnis (erfolgreich oder nicht). Nach 5 Fehlversuchen innerhalb von 15 Minuten wird der Passwort-Login für diese Adresse vorübergehend gesperrt.</li>
+    <li><strong>Portfolio-Daten:</strong> die von dir hinterlegten Titel sowie deine Eingaben dazu — Next Step (z. B. BUY/HOLD/SELL/PARK) mit Datum, Notizen, Sternebewertung, Themen-Tags, Zielkurse, Park-Fristen, ggf. Stückzahlen, eigene Thesen und Überwachungsregeln. Bei einem Depot-Import (CSV) nur die Zeilen, die du importierst.</li>
+    <li><strong>Rückmeldungen:</strong> 👍/👎 aus dem Briefing und Nachrichten über das Feedback-Formular in der App (Text und die Seite, auf der du warst).</li>
+    <li><strong>Analyse-Chat</strong> (nur für freigeschaltete Nutzer): deine Fragen, die Antworten und der Verlauf je Titel.</li>
+    <li><strong>Nutzungsdaten:</strong> technisch notwendige Server-Logs (z. B. Zeitpunkt des Zugriffs) sowie eine Nutzungsmessung in der App (siehe Abschnitt 6).</li>
   </ul>
-  <p class="muted" style="font-size:14px">Portiqo setzt keine Werbe- oder Tracking-Cookies ein und gibt deine Daten nicht zu Werbezwecken weiter.</p>
+  <p class="muted" style="font-size:14px">Portiqo setzt keine Werbe- oder Tracking-Cookies ein und gibt deine Daten nicht zu Werbezwecken weiter. Für den Login setzen wir ein technisch notwendiges Sitzungs-Cookie (gültig 12 Stunden).</p>
 
   <h3>3. Zwecke und Rechtsgrundlagen</h3>
   <ul>
-    <li>Bereitstellung der Anwendung und deines persönlichen Portfolios sowie Versand des börsentäglichen Newsletters — Art. 6 Abs. 1 lit. b DSGVO (Vertrag/Nutzungsverhältnis).</li>
-    <li>Sicherer, stabiler Betrieb (Logs, Missbrauchsvermeidung) — Art. 6 Abs. 1 lit. f DSGVO (berechtigtes Interesse).</li>
+    <li>Bereitstellung der Anwendung und deines persönlichen Portfolios sowie Versand des Briefings (täglich oder wöchentlich) — Art. 6 Abs. 1 lit. b DSGVO (Vertrag/Nutzungsverhältnis).</li>
+    <li>Sicherer, stabiler Betrieb (Logs, Missbrauchsvermeidung, Login-Sperre) sowie Auswertung der Nutzung und Rückmeldungen zur Verbesserung der Beta — Art. 6 Abs. 1 lit. f DSGVO (berechtigtes Interesse).</li>
   </ul>
 
   <h3>4. Interaktive E-Mails</h3>
-  <p>Im Newsletter kannst du pro Titel direkt reagieren (Status, Notiz, Zielkurs). Deine Eingabe wird dabei über einen personalisierten, signierten Link deinem Konto zugeordnet und in der Anwendung gespeichert. Es werden keine darüber hinausgehenden Daten erhoben.</p>
+  <p>Im Briefing kannst du pro Titel direkt reagieren (Next Step, Notiz, Zielkurs, Signal abhaken, Entscheidung bestätigen). Deine Eingabe wird dabei über einen personalisierten, signierten Link deinem Konto zugeordnet und in der Anwendung gespeichert. Es werden keine darüber hinausgehenden Daten erhoben.</p>
 
-  <h3 id="warteliste">5. Warteliste (Double-Opt-in)</h3>
-  <p>Wenn du dich auf portiqo.ai für die Warteliste einträgst, verarbeiten wir deine E-Mail-Adresse, den Zeitpunkt der Anmeldung und der Bestätigung, die angezeigte Seitenvariante, ggf. Kampagnen-Parameter des Links (utm_*), die verweisende Seite sowie – freiwillig – deine Antworten im kurzen Fragebogen und eine unverbindliche Early-Bird-Vormerkung.</p>
+  <h3 id="beta">5. Beta-Anfrage (Double-Opt-in)<span id="warteliste"></span></h3>
+  <p>Wenn du auf portiqo.ai Beta-Zugang anfragst, verarbeiten wir deine E-Mail-Adresse, den Zeitpunkt der Anfrage und der Bestätigung, die angezeigte Seitenvariante, ggf. Kampagnen-Parameter des Links (utm_*), die verweisende Seite sowie – freiwillig – deine Angabe, welche Aktien du beobachten willst, und deine Antworten im kurzen Fragebogen. Wer sich zuvor auf die Warteliste eingetragen hat, ist in derselben Liste erfasst; für diese Einträge gilt der damalige Einwilligungstext.</p>
   <ul>
-    <li><strong>Zweck:</strong> Information über den Start von Portiqo, Versand deines Zugangs und Auswertung, welche Ansprache und welche Funktionen für Interessierte relevant sind.</li>
+    <li><strong>Zweck:</strong> Information über den Beta-Zugang, Versand deines Zugangs und Auswertung, welche Ansprache und welche Funktionen für Interessierte relevant sind.</li>
     <li><strong>Rechtsgrundlage:</strong> deine Einwilligung, Art. 6 Abs. 1 lit. a DSGVO. Du bestätigst sie über den Link in der Bestätigungsmail (Double-Opt-in) und kannst sie jederzeit über den Abmeldelink in jeder Mail oder per Mail an <a href="mailto:info@portiqo.ai">info@portiqo.ai</a> widerrufen.</li>
-    <li><strong>Speicherdauer:</strong> unbestätigte Anmeldungen löschen wir nach spätestens 7 Tagen; bestätigte Einträge bis zum Widerruf bzw. bis zum Ende der Warteliste. Nach dem Abmelden löschen wir den Eintrag vollständig.</li>
+    <li><strong>Speicherdauer:</strong> unbestätigte Anfragen löschen wir nach spätestens 7 Tagen; bestätigte Einträge bis zum Widerruf bzw. bis zum Abschluss der Beta-Zugänge. Nach dem Abmelden löschen wir den Eintrag vollständig.</li>
   </ul>
 
-  <h3>6. Reichweitenmessung der Website</h3>
-  <p>Um zu verstehen, welche Version der Startseite besser ankommt, zählen wir Seitenaufrufe und einzelne Klicks (z. B. „Early-Bird vormerken“) zusammen mit der angezeigten Variante und ggf. utm_source/utm_campaign. Dabei speichern wir weder IP-Adressen noch Geräte-Kennungen, setzen keine Cookies und legen nichts auf deinem Gerät ab; ein Personenbezug wird nicht hergestellt. Rechtsgrundlage ist unser berechtigtes Interesse an der Verbesserung des Angebots (Art. 6 Abs. 1 lit. f DSGVO).</p>
+  <h3>6. Nutzungsmessung und Reichweitenmessung</h3>
+  <p><strong>Website (portiqo.ai):</strong> Um zu verstehen, welche Version der Startseite besser ankommt, zählen wir Seitenaufrufe und einzelne Klicks (z. B. „Beta-Zugang anfragen“ in der Navigation) zusammen mit der angezeigten Variante und ggf. utm_source/utm_campaign. Dabei speichern wir weder IP-Adressen noch Geräte-Kennungen, setzen keine Cookies und legen nichts auf deinem Gerät ab; ein Personenbezug wird nicht hergestellt.</p>
+  <p><strong>App (nach dem Login):</strong> Wir speichern, welche Funktionen genutzt werden — Besuch (höchstens einmal pro Tag), geöffnete Bereiche der App, geöffnete Analysen, hinzugefügte oder entfernte Titel, CSV-Import, Teilen einer Analyse, Anfrage von Zusatzfunktionen und Reaktionen aus dem Briefing. Diese Daten sind deinem Konto zugeordnet und dienen der Verbesserung der Beta.</p>
+  <p><strong>Öffnungsmessung im Briefing:</strong> Das Briefing enthält eine kleine Grafik (Zählpixel). Wird sie geladen, vermerken wir einmal pro Briefing, dass es geöffnet wurde. Das Ergebnis ist nur eine Näherung: Mail-Programme mit Schutzfunktion (z. B. Apple Mail Privacy Protection) laden die Grafik vorab, und wenn du das Laden von Bildern blockierst, findet keine Messung statt.</p>
+  <p>Rechtsgrundlage ist unser berechtigtes Interesse an der Verbesserung des Angebots (Art. 6 Abs. 1 lit. f DSGVO).</p>
 
-  <h3>7. Auftragsverarbeiter &amp; Hosting</h3>
-  <p>Zum Betrieb setzen wir sorgfältig ausgewählte Dienstleister ein, mit denen Verträge zur Auftragsverarbeitung (Art. 28 DSGVO) bestehen:</p>
+  <h3>7. KI-Dienste und Datenübermittlung</h3>
+  <p>Portiqo nutzt KI-Modelle und Suchdienste, um Analysen zu erstellen, Nachrichten einzuordnen und Ereignisse zu prüfen. Welche Daten dabei an diese Dienste gehen:</p>
   <ul>
-    <li><strong>Vercel Inc.</strong> — Hosting der Web-Anwendung.</li>
-    <li><strong>Neon (Datenbank)</strong> — Speicherung der Portfolio- und Kontodaten sowie der Warteliste, Region EU.</li>
-    <li><strong>Resend / Amazon SES</strong> — Versand der E-Mails (inkl. Bestätigungsmail der Warteliste) über die Domain send.portiqo.ai.</li>
+    <li><strong>Analysen, Nachrichten-Einordnung und Ereignis-Prüfung:</strong> nur öffentliche Unternehmensdaten — Ticker, Firmenname, Suchbegriffe und gefundene Quellen. Deine E-Mail-Adresse, dein Name und deine Portfolio-Eingaben gehören nicht dazu. Ausnahme: Hast du eine eigene Recherche-Regel angelegt, wird der von dir formulierte Prüfauftrag für die Prüfung übergeben.</li>
+    <li><strong>Depot-Import (CSV):</strong> Zur Zuordnung deiner Titel werden Bezeichnung und Ticker/ISIN/WKN der importierten Zeilen an KI- und Suchdienste übergeben, keine Stückzahlen.</li>
+    <li><strong>Analyse-Chat</strong> (nur für freigeschaltete Nutzer): An den KI-Anbieter gehen deine Frage, der Text der jeweiligen Analyse und deine zu diesem Titel gespeicherten Angaben (Next Step, Zielkurs, Park-Datum, Stückzahl, Themen, Notiz) sowie deine Thesen und Regeln zu diesem Titel; für die Websuche daraus abgeleitete Suchanfragen. Nicht übermittelt werden E-Mail-Adresse und Anzeigename.</li>
+    <li><strong>Kurs- und Unternehmenszahlen</strong> beziehen wir über Abfragen mit Tickersymbolen bei den unten genannten Marktdatenanbietern; personenbezogene Daten werden dabei nicht übermittelt.</li>
   </ul>
 
-  <h3>8. Speicherdauer</h3>
+  <h3>8. Auftragsverarbeiter &amp; Hosting</h3>
+  <p>Zum Betrieb setzen wir sorgfältig ausgewählte Dienstleister ein, mit denen Verträge zur Auftragsverarbeitung (Art. 28 DSGVO) bestehen, soweit sie personenbezogene Daten verarbeiten. Einige haben ihren Sitz in den USA oder verarbeiten Daten dort.</p>
+  <ul>
+    <li><strong>Vercel Inc.</strong> — Hosting der Web-Anwendung und Vercel Blob (Dateispeicher für Analyse-Dateien).</li>
+    <li><strong>Neon (Datenbank)</strong> — Speicherung der Portfolio- und Kontodaten sowie der Beta-Anfragen, Region EU.</li>
+    <li><strong>Resend / Amazon SES</strong> — Versand der E-Mails (inkl. Bestätigungsmail der Beta-Anfrage) über die Domain send.portiqo.ai. Fällt dieser Versand aus, kann ersatzweise ein Gmail-Konto (Google) für den Versand genutzt werden.</li>
+    <li><strong>GitHub (GitHub Actions)</strong> — zeitgesteuerte Verarbeitungsläufe (Erstellung von Analysen, Prüfung von Ereignissen, Erstellung und Versand des Briefings). Die Läufe verarbeiten die jeweils benötigten Daten aus der Datenbank, darunter E-Mail-Adressen und Titel-Listen.</li>
+    <li><strong>Anthropic (Claude)</strong> — KI-Modelle für Analysen und den Analyse-Chat.</li>
+    <li><strong>OpenRouter</strong> — Vermittlung von KI-Modellen; dahinter stehen die jeweils eingesetzten Modellanbieter.</li>
+    <li><strong>Linkup, Tavily, Exa</strong> — Websuche zu Unternehmen und Ereignissen; ergänzend Abfragen der Google-News-Suche (RSS).</li>
+    <li><strong>Marktdatenanbieter</strong> — Yahoo Finance, Finnhub, Alpha Vantage, Financial Modeling Prep, FRED (Federal Reserve Bank of St. Louis) und SEC EDGAR (nur Tickersymbole als Abfrage).</li>
+    <li><strong>Google Fonts (Google) und cdnjs (Cloudflare)</strong> — Beim Aufruf dieser Seite und der App werden Schriftarten von Google Fonts und in der App Programmbibliotheken von cdnjs geladen. Dabei erhält der jeweilige Anbieter technisch bedingt deine IP-Adresse.</li>
+  </ul>
+
+  <h3>9. Speicherdauer</h3>
   <p>Wir speichern deine Daten, solange dein Konto besteht bzw. solange es für die genannten Zwecke erforderlich ist. Auf Wunsch löschen wir dein Konto und die zugehörigen Daten.</p>
 
-  <h3>9. Deine Rechte</h3>
+  <h3>10. Deine Rechte</h3>
   <p>Du hast das Recht auf Auskunft, Berichtigung, Löschung, Einschränkung der Verarbeitung, Datenübertragbarkeit sowie Widerspruch. Wende dich dafür an <a href="mailto:info@portiqo.ai">info@portiqo.ai</a>. Außerdem steht dir ein Beschwerderecht bei einer Datenschutz-Aufsichtsbehörde zu.</p>
-
-  <div class="note">
-    Hinweis: Diese Seite ist eine sorgfältig erstellte Basis, aber keine Rechtsberatung. Bitte den Geschäftsführer-Eintrag bestätigen und den Text vor dem scharfen Betrieb einmal prüfen (lassen).
-  </div>
 </main>
 
 <footer class="wrap">
   <a href="/">Startseite</a>
-  <a href="https://portfolio-canvas-ten.vercel.app">Zur App</a>
+  <a href="https://app.portiqo.ai">Zur App</a>
   <a href="mailto:info@portiqo.ai">Kontakt</a>
   <div style="margin-top:8px">Portiqo — ein Projekt der SMART work labs GmbH.</div>
 </footer>

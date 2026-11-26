@@ -2,7 +2,7 @@
 // Env:
 //   DATABASE_URL     Neon-Verbindung (Schema `marketing`, Tabellen siehe migration/2026-10-11-waitlist.sql)
 //   RESEND_API_KEY   Versand der Bestätigungsmail über send.portiqo.ai
-//   MAIL_FROM        optional, Default 'Portiqo <warteliste@send.portiqo.ai>'
+//   MAIL_FROM        optional, Default 'Portiqo <warteliste@send.portiqo.ai>' (Absendername bleibt, Domain-Setup unverändert)
 //   SITE_URL         optional, Basis für Links in Mails (Default: Host der Anfrage)
 const { neon } = require('@neondatabase/serverless');
 const crypto = require('crypto');
@@ -80,15 +80,15 @@ function confirmMail(base, tok) {
     '<div style="background:#0f172a;color:#fff;padding:18px 22px;border-radius:12px 12px 0 0;font-weight:700;font-size:18px">Portiqo</div>' +
     '<div style="border:1px solid #e2e8f0;border-top:0;padding:22px;border-radius:0 0 12px 12px">' +
     '<p style="margin:0 0 12px">Hallo,</p>' +
-    '<p style="margin:0 0 18px">bitte bestätige deine Anmeldung zur Portiqo-Warteliste. Erst danach stehst du auf der Liste.</p>' +
-    '<p style="margin:0 0 22px"><a href="' + esc(c) + '" style="background:#2563eb;color:#fff;text-decoration:none;padding:12px 18px;border-radius:10px;font-weight:700;display:inline-block">Anmeldung bestätigen</a></p>' +
-    '<p style="margin:0 0 12px;font-size:14px;color:#64748b">Wir schreiben dir nur zum Start von Portiqo und schicken dir deinen Zugang, sobald er bereit ist. Wenn du dich nicht angemeldet hast, ignoriere diese Mail einfach – ohne Bestätigung speichern wir nichts dauerhaft.</p>' +
+    '<p style="margin:0 0 18px">bitte bestätige deine Anfrage für den Portiqo-Beta-Zugang. Erst danach ist deine Anfrage gültig.</p>' +
+    '<p style="margin:0 0 22px"><a href="' + esc(c) + '" style="background:#2563eb;color:#fff;text-decoration:none;padding:12px 18px;border-radius:10px;font-weight:700;display:inline-block">Anfrage bestätigen</a></p>' +
+    '<p style="margin:0 0 12px;font-size:14px;color:#64748b">Wir schreiben dir nur zum Beta-Zugang von Portiqo und schicken dir deinen Zugang, sobald du an der Reihe bist. Wenn du keinen Zugang angefragt hast, ignoriere diese Mail einfach – ohne Bestätigung speichern wir nichts dauerhaft.</p>' +
     '<p style="margin:18px 0 0;font-size:12px;color:#94a3b8">SMART work labs GmbH · Subbelrather Straße 297 · 50825 Köln · <a href="' + esc(u) + '" style="color:#94a3b8">Abmelden</a></p>' +
     '</div></div>';
-  const text = 'Bitte bestätige deine Anmeldung zur Portiqo-Warteliste:\n' + c +
-    '\n\nWenn du dich nicht angemeldet hast, ignoriere diese Mail.\nAbmelden: ' + u +
+  const text = 'Bitte bestätige deine Anfrage für den Portiqo-Beta-Zugang:\n' + c +
+    '\n\nWenn du keinen Zugang angefragt hast, ignoriere diese Mail.\nAbmelden: ' + u +
     '\n\nSMART work labs GmbH, Subbelrather Straße 297, 50825 Köln';
-  return { subject: 'Bitte bestätige deine Anmeldung bei Portiqo', html: html, text: text };
+  return { subject: 'Bitte bestätige deine Anfrage bei Portiqo', html: html, text: text };
 }
 
 module.exports = { sql, token, siteUrl, readJson, json, str, EMAIL_RE, sendMail, confirmMail };
