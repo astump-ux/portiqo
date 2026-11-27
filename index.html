@@ -526,6 +526,16 @@
     el.addEventListener('click', function(){ track(el.getAttribute('data-track')); });
   });
 
+  // Klick auf „Beta-Zugang“ (Nav/Footer): Cursor direkt ins E-Mail-Feld des Hero-Formulars.
+  document.querySelectorAll('a[href="#beta"]').forEach(function(a){
+    a.addEventListener('click', function(){
+      setTimeout(function(){
+        var i = document.querySelector('[data-form="hero"] input[type=email]');
+        if (i) i.focus({ preventScroll: true });
+      }, 350);
+    });
+  });
+
   var started = false;
   document.querySelectorAll('.signup input[type=email]').forEach(function(inp){
     inp.addEventListener('focus', function(){ if (!started) { started = true; track('form_start'); } });
