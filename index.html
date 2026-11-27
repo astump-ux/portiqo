@@ -4,9 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="description" content="Für jede Aktie hält Portiqo fest, woran deine These hängt – und prüft es laufend. Was sich bewegt, steht am nächsten Morgen mit Quelle in deinem Postfach. Private Beta.">
-<title>Portiqo – Deine Aktien unter ständiger Beobachtung</title>
-<meta property="og:title" content="Portiqo – Deine Aktien unter ständiger Beobachtung.">
-<meta property="og:description" content="Thesen-Monitoring und Morgen-Briefing für Einzelaktien-Anleger. Jetzt Beta-Zugang anfragen.">
+<title>Portiqo – Monitoring für deine Aktien</title>
+<meta property="og:title" content="Portiqo – Wissen, was zählt. Rechtzeitig handeln. Ruhig schlafen.">
+<meta property="og:description" content="Thesen-Monitoring und Morgen-Briefing für Einzelaktien-Anleger. Jetzt auf die Warteliste.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://portiqo.ai/">
 <script>
@@ -103,7 +103,9 @@
     background:var(--hero-2);border-radius:999px;padding:5px 11px;margin-bottom:18px;}
   .badge .dot{width:7px;height:7px}
   .hero h1{font-size:clamp(31px,4.8vw,50px);font-weight:800;line-height:1.07;color:#fff;}
-  .hero p.lead{color:#cdd6e4;font-size:clamp(16px,1.5vw,18px);margin:20px 0 0;max-width:46ch;}
+  .eyebrow{font-family:var(--f-mono);text-transform:uppercase;letter-spacing:.18em;
+    font-size:11px;color:var(--on-hero-muted);margin:0 0 18px;}
+  .hero p.lead{color:#cdd6e4;font-size:clamp(16px,1.5vw,18px);margin:20px 0 0;max-width:40ch;}
   .hero p.tagline{font-family:var(--f-mono);font-size:12.5px;letter-spacing:.04em;color:var(--on-hero-muted);margin:16px 0 0;}
   .dot{width:8px;height:8px;border-radius:50%;display:inline-block;flex:none}
   .d-g{background:#22c55e}.d-y{background:#f59e0b}.d-r{background:#f87171}.d-b{background:#3b82f6}
@@ -270,10 +272,10 @@
   <span id="warteliste"></span><!-- Alt-Anker, falls ältere Links auf #warteliste zeigen -->
   <div class="wrap grid">
     <div>
-      <span class="badge"><span class="dot d-g"></span> Private Beta · Zugang in Wellen</span>
-      <h1>Deine Aktien unter ständiger Beobachtung.</h1>
-      <p class="lead">Für jede Aktie hält Portiqo fest, woran deine These hängt – und prüft es laufend. Was sich bewegt, steht am nächsten Morgen mit Quelle in deinem Postfach.</p>
-      <p class="tagline">Wissen, was zählt. Rechtzeitig handeln. Ruhig schlafen.</p>
+      <span class="badge"><span class="dot d-g"></span> Early Access · Start ab November</span>
+      <p class="eyebrow">Portfolio-Monitoring</p>
+      <h1>Wissen, was zählt. Rechtzeitig handeln. Ruhig schlafen.</h1>
+      <p class="lead">Portiqo analysiert und behält deine Aktien für dich im Blick: Es legt fest, worauf es bei jeder ankommt, prüft das automatisch und meldet sich, wenn es darauf ankommt. Kein ständiges Nachschauen, keine Nachrichtenflut.</p>
 
       <form class="signup" data-form="hero" novalidate>
         <div class="fr">
@@ -285,24 +287,22 @@
         <p class="hint">Kostenlos und unverbindlich. Du bekommst eine Bestätigungsmail und danach nur Nachrichten zum Start von Portiqo. Abmeldung jederzeit. <a href="/privacy#warteliste">Datenschutz</a></p>
       </form>
       <div class="done" aria-live="polite"></div>
-      <p class="loginlink">Schon dabei? <a href="https://app.portiqo.ai">Zum Login →</a></p>
 
       <div class="trust">
         <span><span class="dot d-b"></span> Aktien &amp; ETFs weltweit</span>
         <span><span class="dot d-g"></span> Kein Depotzugang nötig</span>
         <span><span class="dot d-y"></span> Daten in der EU</span>
-        <span><span class="dot d-r"></span> Keine Anlageberatung</span>
       </div>
     </div>
 
     <div class="cardwrap">
-      <div class="card" role="img" aria-label="Beispiel eines Portiqo-Morgen-Briefings mit einem erreichten Zielkurs, zwei Thesen-Signalen, einer Kursbewegung gegen den Index und der Frage, ob eine alte Entscheidung noch gültig ist">
+      <div class="card" role="img" aria-label="Beispiel eines Portiqo-Morgen-Briefings mit einem erreichten Zielkurs, zwei Thesen-Signalen, und der Frage, ob eine alte Entscheidung noch gültig ist">
         <div class="chd">
           <div>
             <div class="k">PORTIQO · MORGEN-BRIEFING</div>
             <div class="t">Dienstag, 6:15 Uhr</div>
           </div>
-          <span class="ex">Beispiel · illustrativ</span>
+          
         </div>
         <div class="sigs">
           <p class="lbl">🎯 Zielkurs erreicht</p>
@@ -318,17 +318,10 @@
             <div class="nx">Quelle: Q3-Bericht, 21.10. <span class="react">✓ abhaken</span></div>
           </div>
           <div class="sig bad">
-            <div class="top"><span class="tk">Beispiel-Titel</span><span class="res down">▼ Warnung</span></div>
-            <div class="ev">Prognose gesenkt</div>
+            <div class="top"><span class="tk">American Express</span><span class="res down">▼ Warnung</span></div>
+            <div class="ev">Transaktionsvolumen pro Karte erneut gesunken</div>
             <div class="nx">Quelle ↗ <span class="react">✓ abhaken</span></div>
           </div>
-        </div>
-        <div class="qrow">
-          <div>
-            <span class="tk">ISRG</span><span class="nm">Intuitive Surgical</span>
-            <div class="sub">vs. Nasdaq +2,1 Pkt. · eine Meldung dazu</div>
-          </div>
-          <div class="chg up">+2,6 %</div>
         </div>
         <div class="qrow conf">
           <span>BUY seit 94 Tagen – noch gültig?</span>
@@ -490,7 +483,6 @@
           <p class="hint">Bestätigungsmail, danach nur Nachrichten zum Start. Abmeldung jederzeit. <a href="/privacy#warteliste">Datenschutz</a></p>
         </form>
         <div class="done" aria-live="polite"></div>
-        <p class="loginlink">Schon dabei? <a href="https://app.portiqo.ai">Zum Login →</a></p>
       </div>
     </div>
   </div>
