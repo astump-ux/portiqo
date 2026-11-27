@@ -4,7 +4,7 @@ Marketing landing page (static). Deployed on Vercel → portiqo.ai.
 
 ## Beta-Anfrage (Landingpage v2, 26.11.2026; Tabelle weiter `marketing.waitlist`)
 
-- Seite: `index.html` (Deutsch, Du-Form, **kein Pricing**; CTA überall „Beta-Zugang anfragen“; Login-Links auf `https://app.portiqo.ai`). Texte nach `docs/claude/portiqo-landing-v2-entwurf.md` im Repo `astump-ux/portfolio-canvas`.
+- Seite: `index.html` (Deutsch, Du-Form, **kein Pricing**; CTA überall „Beta-Zugang anfragen“; Login-Links vorerst auf `https://portfolio-canvas-ten.vercel.app/` (später `app.portiqo.ai`, siehe Paket A)). Texte nach `docs/claude/portiqo-landing-v2-entwurf.md` im Repo `astump-ux/portfolio-canvas`.
 - Varianten-/UTM-Messung unverändert (`?v=a|b|c` erzwingt, ohne Parameter C; `/api/track`). v2 hat nur noch **einen** Text für alle Varianten.
 - API (Vercel Functions): `api/waitlist.js` (Double-Opt-in, Bestandseinträge bleiben gültig; neu: freiwilliges Feld `watch` → `survey.watch`), `api/confirm.js`, `api/unsubscribe.js`, `api/survey.js`, `api/track.js`.
 - Datenbank: Neon, Schema `marketing` — Migration `migration/2026-10-11-waitlist.sql` (keine neue Migration in v2). Auswertung: `SELECT * FROM marketing.lp_funnel;` (Achtung: `surveys` zählt auch Einträge, die nur `watch` enthalten).
