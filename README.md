@@ -11,3 +11,7 @@ Marketing landing page (static). Deployed on Vercel → portiqo.ai.
 - Env im Vercel-Projekt: `DATABASE_URL`, `RESEND_API_KEY` (Pflicht), optional `MAIL_FROM`, `SITE_URL`.
 - `/privacy`: Datenschutz & Impressum (Stand 26.11.2026, Dienste gegen den Code von portfolio-canvas geprüft; Anwaltsprüfung offen).
 - Screenshots der Abnahme: `docs/landing-v2/`.
+
+## Weiterleitungen in die App (13.12.2026)
+
+`vercel.json` leitet App-Pfade auf `https://portfolio-canvas-ten.vercel.app` weiter (temporär, 307; Query-String bleibt): `/a/:ticker`, `/t/:id`, `/p/:id`, `/c/:id`, `/notiz`, `/admin`, `/admin/*`. Anlass: „Analysis ready“-Mails enthielten bis 13.12.2026 Links `https://portiqo.ai/a/<T>` (404 auf der Landingpage). Beim Umzug der App auf `app.portiqo.ai` das Ziel hier anpassen.

@@ -1,3 +1,12 @@
 {
-  "cleanUrls": true
+  "cleanUrls": true,
+  "redirects": [
+    { "source": "/a/:ticker", "destination": "https://portfolio-canvas-ten.vercel.app/a/:ticker", "permanent": false },
+    { "source": "/t/:id", "destination": "https://portfolio-canvas-ten.vercel.app/t/:id", "permanent": false },
+    { "source": "/p/:id", "destination": "https://portfolio-canvas-ten.vercel.app/p/:id", "permanent": false },
+    { "source": "/c/:id", "destination": "https://portfolio-canvas-ten.vercel.app/c/:id", "permanent": false },
+    { "source": "/notiz", "destination": "https://portfolio-canvas-ten.vercel.app/notiz", "permanent": false },
+    { "source": "/admin", "destination": "https://portfolio-canvas-ten.vercel.app/admin", "permanent": false },
+    { "source": "/admin/:path*", "destination": "https://portfolio-canvas-ten.vercel.app/admin/:path*", "permanent": false }
+  ]
 }
