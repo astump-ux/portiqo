@@ -2,15 +2,28 @@
 
 Marketing landing page (static). Deployed on Vercel → portiqo.ai.
 
-## Beta-Anfrage (Landingpage v2, 26.11.2026; Tabelle weiter `marketing.waitlist`)
+## Seiten (v3, 22.12.2026)
 
-- Seite: `index.html` (Deutsch, Du-Form, **kein Pricing**; CTA überall „Beta-Zugang anfragen“; Login-Links vorerst auf `https://portfolio-canvas-ten.vercel.app/` (später `app.portiqo.ai`, siehe Paket A)). Texte nach `docs/claude/portiqo-landing-v2-entwurf.md` im Repo `astump-ux/portfolio-canvas`.
-- Varianten-/UTM-Messung unverändert (`?v=a|b|c` erzwingt, ohne Parameter C; `/api/track`). v2 hat nur noch **einen** Text für alle Varianten.
-- API (Vercel Functions): `api/waitlist.js` (Double-Opt-in, Bestandseinträge bleiben gültig; neu: freiwilliges Feld `watch` → `survey.watch`), `api/confirm.js`, `api/unsubscribe.js`, `api/survey.js`, `api/track.js`.
-- Datenbank: Neon, Schema `marketing` — Migration `migration/2026-10-11-waitlist.sql` (keine neue Migration in v2). Auswertung: `SELECT * FROM marketing.lp_funnel;` (Achtung: `surveys` zählt auch Einträge, die nur `watch` enthalten).
+| Datei | Adresse | Inhalt |
+|---|---|---|
+| `index.html` | `/` | kurze Startseite, höchstens 400 Wörter |
+| `funktionen.html` | `/funktionen` | vier Situationen mit Bildern aus der App |
+| `bestaetigt.html`, `abgemeldet.html` | gleichnamig | Ergebnis von Bestätigung und Abmeldung |
+| `privacy.html` | `/privacy` | Datenschutz & Impressum |
+
+- Gemeinsam: `assets/site.css` (Gestaltung), `assets/site.js` (Formular, Messung), `assets/fonts.css`. Kein Build-Schritt. Navigation und Fußzeile stehen in beiden Seiten, Änderungen daher doppelt pflegen.
+- Schriften liegen in `assets/fonts/` (Sora, IBM Plex; SIL OFL 1.1, Lizenztexte daneben).
+- Bilder in `assets/img/` (WebP, je `-desktop` und `-mobil`): echte Ansichten der App mit frei erfundenen Firmen und Werten, keine Nutzerdaten.
+- Seite auf Deutsch, Du-Form. Einziger Button-Text für die Anmeldung: „Zugang anfragen“. Login zeigt auf `https://portfolio-canvas-ten.vercel.app/`.
+- Die Anker `#beta` und `#warteliste` auf `/` bleiben, ältere Links zeigen darauf.
+
+## Anmeldung und Messung
+
+- API (Vercel Functions): `api/waitlist.js` (Double-Opt-in, Tabelle `marketing.waitlist`, Feld `form` = `hero`, `final` oder `funktionen`), `api/confirm.js`, `api/unsubscribe.js`, `api/survey.js`, `api/track.js`.
+- `api/track.js` speichert Ereignis, Variante (`?v=a|b|c`, sonst `c`), `utm_source` und `utm_campaign`. Keine Cookies, kein Browser-Speicher, keine IP. Ereignisse: `view`, `form_start`, `nav_cta`, `features_click`, `survey_submit`; auf `/funktionen` mit Anhang, z. B. `view_funktionen`. `marketing.lp_funnel` zählt Aufrufe und Formularstarts nur für die Startseite.
+- Vorschau-Deployments schreiben keine Messwerte. Das Formular ist dort aber aktiv: zum Testen die API nachstellen, nicht absenden.
+- Datenbank: Neon, Schema `marketing`, Migration `migration/2026-10-11-waitlist.sql`.
 - Env im Vercel-Projekt: `DATABASE_URL`, `RESEND_API_KEY` (Pflicht), optional `MAIL_FROM`, `SITE_URL`.
-- `/privacy`: Datenschutz & Impressum (Stand 26.11.2026, Dienste gegen den Code von portfolio-canvas geprüft; Anwaltsprüfung offen).
-- Screenshots der Abnahme: `docs/landing-v2/`.
 
 ## Weiterleitungen in die App (13.12.2026)
 
