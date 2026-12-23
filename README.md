@@ -7,8 +7,8 @@ Marketing landing page (static). Deployed on Vercel → portiqo.ai.
 | Datei | Adresse | Inhalt |
 |---|---|---|
 | `index.html` | `/` | Startseite mit Bausteinen, Preisen und Fragen |
-| `monitoring.html` | `/monitoring` | Prüfpunkte, Morgen-Briefing (`#mail`) |
-| `analysen.html` | `/analysen` | Aufbau der Analysen, Szenarien, Peer-Vergleich (`#peers`), Chat (`#chat`) |
+| `monitoring.html` | `/monitoring` | Prüfpunkte, eigene Thesen (`#thesen`), Morgen-Briefing (`#mail`) |
+| `analysen.html` | `/analysen` | Aufbau der Analysen, Szenarien, Peer-Vergleich (`#peers`), Momentum und Technik (`#momentum`), Chat (`#chat`) |
 | `portfolio.html` | `/portfolio` | Verteilung, Chat, Plan |
 | `ideen.html` | `/ideen` | Ideen-Suche, ETFs (`#etf`) |
 | `bestaetigt.html`, `abgemeldet.html` | gleichnamig | Ergebnis von Bestätigung und Abmeldung |
