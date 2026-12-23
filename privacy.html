@@ -70,9 +70,9 @@
 
 <main class="wrap">
   <h1>Datenschutz &amp; Impressum</h1>
-  <p class="updated">Stand: 26. November 2026</p>
+  <p class="updated">Stand: 23. Dezember 2026</p>
 
-  <h2>Impressum</h2>
+  <h2 id="impressum">Impressum</h2>
   <div class="card">
     <p style="margin:0">
       <strong>SMART work labs GmbH</strong><br>
@@ -91,7 +91,7 @@
   </div>
   <p class="muted" style="font-size:13.5px">Verantwortlich i.S.d. § 18 Abs. 2 MStV: SMART work labs GmbH, Anschrift wie oben.</p>
 
-  <h2>Datenschutzerklärung</h2>
+  <h2 id="datenschutz">Datenschutzerklärung</h2>
   <p>Der Schutz deiner Daten ist uns wichtig. Nachfolgend informieren wir dich darüber, welche personenbezogenen Daten wir bei der Nutzung von Portiqo verarbeiten und zu welchem Zweck.</p>
 
   <h3>1. Verantwortlicher</h3>
@@ -103,7 +103,9 @@
     <li><strong>Login-Versuche:</strong> E-Mail-Adresse, Zeitpunkt und Ergebnis (erfolgreich oder nicht). Nach 5 Fehlversuchen innerhalb von 15 Minuten wird der Passwort-Login für diese Adresse vorübergehend gesperrt.</li>
     <li><strong>Portfolio-Daten:</strong> die von dir hinterlegten Titel sowie deine Eingaben dazu — Next Step (z. B. BUY/HOLD/SELL/PARK) mit Datum, Notizen, Sternebewertung, Themen-Tags, Zielkurse, Park-Fristen, ggf. Stückzahlen, eigene Thesen und Überwachungsregeln. Bei einem Depot-Import (CSV) nur die Zeilen, die du importierst.</li>
     <li><strong>Rückmeldungen:</strong> 👍/👎 aus dem Briefing und Nachrichten über das Feedback-Formular in der App (Text und die Seite, auf der du warst).</li>
-    <li><strong>Analyse-Chat</strong> (nur für freigeschaltete Nutzer): deine Fragen, die Antworten und der Verlauf je Titel.</li>
+    <li><strong>Chats</strong> (Analyse-, Portfolio- und Idea-Chat): deine Fragen, die Antworten und der Verlauf, im Idea-Chat auch die vorgeschlagenen und von dir gespeicherten Titel.</li>
+    <li><strong>Anlegerprofil</strong> (freiwillig): zum Beispiel Ziel, Zeithorizont, Verlustgrenze und Erfahrung sowie die Ziele und Grenzen, die du im Portfolio-Bereich einträgst.</li>
+    <li><strong>Zustimmung zu den Nutzungsbedingungen:</strong> Version und Zeitpunkt.</li>
     <li><strong>Nutzungsdaten:</strong> technisch notwendige Server-Logs (z. B. Zeitpunkt des Zugriffs) sowie eine Nutzungsmessung in der App (siehe Abschnitt 6).</li>
   </ul>
   <p class="muted" style="font-size:14px">Portiqo setzt keine Werbe- oder Tracking-Cookies ein und gibt deine Daten nicht zu Werbezwecken weiter. Für den Login setzen wir ein technisch notwendiges Sitzungs-Cookie (gültig 12 Stunden).</p>
@@ -136,7 +138,9 @@
   <ul>
     <li><strong>Analysen, Nachrichten-Einordnung und Ereignis-Prüfung:</strong> nur öffentliche Unternehmensdaten — Ticker, Firmenname, Suchbegriffe und gefundene Quellen. Deine E-Mail-Adresse, dein Name und deine Portfolio-Eingaben gehören nicht dazu. Ausnahme: Hast du eine eigene Recherche-Regel angelegt, wird der von dir formulierte Prüfauftrag für die Prüfung übergeben.</li>
     <li><strong>Depot-Import (CSV):</strong> Zur Zuordnung deiner Titel werden Bezeichnung und Ticker/ISIN/WKN der importierten Zeilen an KI- und Suchdienste übergeben, keine Stückzahlen.</li>
-    <li><strong>Analyse-Chat</strong> (nur für freigeschaltete Nutzer): An den KI-Anbieter gehen deine Frage, der Text der jeweiligen Analyse und deine zu diesem Titel gespeicherten Angaben (Next Step, Zielkurs, Park-Datum, Stückzahl, Themen, Notiz) sowie deine Thesen und Regeln zu diesem Titel; für die Websuche daraus abgeleitete Suchanfragen. Nicht übermittelt werden E-Mail-Adresse und Anzeigename.</li>
+    <li><strong>Analyse-Chat:</strong> An den KI-Anbieter gehen deine Frage, der bisherige Verlauf, der Text der jeweiligen Analyse und deine zu diesem Titel gespeicherten Angaben (Next Step, Zielkurs, Park-Datum, Stückzahl, Themen, Notiz) sowie deine Thesen und Regeln zu diesem Titel.</li>
+    <li><strong>Portfolio-Chat und Idea-Chat:</strong> zusätzlich deine Positionen mit Werten und Anteilen, deine Themen, Notizen und Next Steps, deine Ziele und Grenzen sowie die Angaben in deinem Anlegerprofil.</li>
+    <li><strong>Für alle Chats gilt:</strong> Für Websuchen gehen abgeleitete Suchanfragen an Suchdienste. E-Mail-Adresse und Anzeigename übermitteln wir nicht. Gib in Chats und Notizen keine Kontonummern, Gesundheitsdaten oder Daten anderer Personen ein.</li>
     <li><strong>Kurs- und Unternehmenszahlen</strong> beziehen wir über Abfragen mit Tickersymbolen bei den unten genannten Marktdatenanbietern; personenbezogene Daten werden dabei nicht übermittelt.</li>
   </ul>
 
@@ -147,12 +151,15 @@
     <li><strong>Neon (Datenbank)</strong> — Speicherung der Portfolio- und Kontodaten sowie der Beta-Anfragen, Region EU.</li>
     <li><strong>Resend / Amazon SES</strong> — Versand der E-Mails (inkl. Bestätigungsmail der Beta-Anfrage) über die Domain send.portiqo.ai. Fällt dieser Versand aus, kann ersatzweise ein Gmail-Konto (Google) für den Versand genutzt werden.</li>
     <li><strong>GitHub (GitHub Actions)</strong> — zeitgesteuerte Verarbeitungsläufe (Erstellung von Analysen, Prüfung von Ereignissen, Erstellung und Versand des Briefings). Die Läufe verarbeiten die jeweils benötigten Daten aus der Datenbank, darunter E-Mail-Adressen und Titel-Listen.</li>
-    <li><strong>Anthropic (Claude)</strong> — KI-Modelle für Analysen und den Analyse-Chat.</li>
+    <li><strong>Anthropic (Claude)</strong> — KI-Modelle für Analysen und Chats.</li>
     <li><strong>OpenRouter</strong> — Vermittlung von KI-Modellen; dahinter stehen die jeweils eingesetzten Modellanbieter.</li>
     <li><strong>Linkup, Tavily, Exa</strong> — Websuche zu Unternehmen und Ereignissen; ergänzend Abfragen der Google-News-Suche (RSS).</li>
     <li><strong>Marktdatenanbieter</strong> — Yahoo Finance, Finnhub, Alpha Vantage, Financial Modeling Prep, FRED (Federal Reserve Bank of St. Louis) und SEC EDGAR (nur Tickersymbole als Abfrage).</li>
     <li><strong>Google Fonts (Google) und cdnjs (Cloudflare)</strong> — Beim Aufruf dieser Seite und der App werden Schriftarten von Google Fonts und in der App Programmbibliotheken von cdnjs geladen. Dabei erhält der jeweilige Anbieter technisch bedingt deine IP-Adresse.</li>
   </ul>
+
+  <h3>Was andere Nutzer sehen</h3>
+  <p>Deine Positionen und Stückzahlen zeigen wir anderen Nutzern nicht. Portfolio-Chat und Idea-Chat sind privat. Mit deinem Anzeigenamen sehen andere eingeladene Nutzer, solange du es nicht abschaltest: deine Chats auf Analyseseiten (abschaltbar in den Settings), deine gespeicherten Stock ideas (abschaltbar in den Settings oder je Karte) und deine Thesen, sofern sie nicht auf privat stehen. Eine öffentliche oder per Link geteilte These kann auch ohne Konto lesen, wer den Link hat.</p>
 
   <h3>9. Speicherdauer</h3>
   <p>Wir speichern deine Daten, solange dein Konto besteht bzw. solange es für die genannten Zwecke erforderlich ist. Auf Wunsch löschen wir dein Konto und die zugehörigen Daten.</p>
