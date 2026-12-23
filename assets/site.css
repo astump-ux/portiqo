@@ -256,3 +256,4 @@ section[id]{scroll-margin-top:72px} .points .up{color:var(--up)} .points .down{c
 /* Tastatur und Sprungmarken */
 .skip{position:absolute;left:-9999px;top:8px;z-index:100;background:#fff;color:#0f172a;padding:10px 14px;border-radius:8px} .skip:focus{left:12px}
 a:focus-visible,summary:focus-visible,input:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.deep{margin:56px 0 0;font-size:clamp(20px,2.4vw,26px)}
