@@ -1,9 +1,10 @@
-// GET /api/confirm?t=<token> — Double-Opt-in bestätigen, dann Weiterleitung auf /bestaetigt.
+// GET /api/confirm?t=<token> — Double-Opt-in bestätigen, dann Weiterleitung auf /bestaetigt (mit &l=en: /confirmed).
 const L = require('./_lib');
 
 module.exports = async function (req, res) {
   const url = new URL(req.url, 'https://x');
   const tok = L.str(url.searchParams.get('t'), 64);
+  const page = L.lang(url.searchParams.get('l')) === 'en' ? '/confirmed' : '/bestaetigt';
   let ok = false;
   if (tok) {
     try {
@@ -14,6 +15,6 @@ module.exports = async function (req, res) {
   }
   res.statusCode = 302;
   res.setHeader('Cache-Control', 'no-store');
-  res.setHeader('Location', ok ? '/bestaetigt' : '/bestaetigt?fehler=1');
+  res.setHeader('Location', ok ? page : page + '?fehler=1');
   res.end();
 };

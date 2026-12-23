@@ -1,7 +1,9 @@
 {
   "cleanUrls": true,
   "redirects": [
-    { "source": "/funktionen", "destination": "/", "permanent": false },
+    { "source": "/funktionen", "destination": "/de", "permanent": false },
+    { "source": "/analysen", "destination": "/de/analysen", "permanent": false },
+    { "source": "/ideen", "destination": "/de/ideen", "permanent": false },
     { "source": "/a/:ticker", "destination": "https://portfolio-canvas-ten.vercel.app/a/:ticker", "permanent": false },
     { "source": "/t/:id", "destination": "https://portfolio-canvas-ten.vercel.app/t/:id", "permanent": false },
     { "source": "/p/:id", "destination": "https://portfolio-canvas-ten.vercel.app/p/:id", "permanent": false },

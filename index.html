@@ -1,15 +1,19 @@
 <!doctype html>
-<html lang="de">
+<html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>Portiqo – Monitoring für deine Aktien</title>
-<meta name="description" content="Für jede Aktie hält Portiqo fest, woran deine These hängt, und prüft es an jedem Börsentag. Tritt etwas ein, steht es am nächsten Morgen mit Quelle in deinem Postfach.">
+<title>Portiqo – Monitoring for your stocks</title>
+<meta name="description" content="For every stock, Portiqo notes what your thesis depends on and checks it every trading day. If something happens, it is in your inbox the next morning, with its source.">
 <link rel="canonical" href="https://portiqo.ai/">
-<meta property="og:title" content="Portiqo – Wissen, was zählt. Selbst entscheiden.">
-<meta property="og:description" content="Für jede Aktie hält Portiqo fest, woran deine These hängt, und prüft es an jedem Börsentag. Tritt etwas ein, steht es am nächsten Morgen mit Quelle in deinem Postfach.">
+<link rel="alternate" hreflang="en" href="https://portiqo.ai/">
+<link rel="alternate" hreflang="de" href="https://portiqo.ai/de">
+<link rel="alternate" hreflang="x-default" href="https://portiqo.ai/">
+<meta property="og:title" content="Portiqo – Know what matters. Decide for yourself.">
+<meta property="og:description" content="For every stock, Portiqo notes what your thesis depends on and checks it every trading day. If something happens, it is in your inbox the next morning, with its source.">
 <meta property="og:type" content="website">
-<meta property="og:locale" content="de_DE">
+<meta property="og:locale" content="en_GB">
+<meta property="og:locale:alternate" content="de_DE">
 <meta property="og:url" content="https://portiqo.ai/">
 <link rel="preload" href="/assets/fonts/sora-800.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/assets/fonts/plex-sans-400.woff2" as="font" type="font/woff2" crossorigin>
@@ -18,7 +22,7 @@
 <script src="/assets/site.js" defer></script>
 </head>
 <body data-page="start">
-<a class="skip" href="#inhalt">Zum Inhalt</a>
+<a class="skip" href="#content">Skip to content</a>
 <header class="nav">
   <div class="wrap row">
     <a class="brand" href="/">
@@ -27,77 +31,78 @@
     </a>
     <div class="links">
       <a class="login sec" href="/monitoring" data-track="features_click">Monitoring</a>
-      <a class="login sec" href="/analysen" data-track="features_click">Analysen</a>
+      <a class="login sec" href="/analyses" data-track="features_click">Analyses</a>
       <a class="login sec" href="/portfolio" data-track="features_click">Portfolio</a>
-      <a class="login sec" href="/ideen" data-track="features_click">Ideen &amp; ETFs</a>
-      <a class="login sec" href="#preise">Zugang</a>
+      <a class="login sec" href="/ideas" data-track="features_click">Ideas &amp; ETFs</a>
+      <a class="login sec" href="#preise">Access</a>
       <a class="login" href="https://portfolio-canvas-ten.vercel.app/">Login</a>
-      <a class="btn btn-primary" href="#beta" data-track="nav_cta">Beta-Zugang anfragen</a>
+      <span class="lang" role="group" aria-label="Language"><span aria-current="true">EN</span> / <a href="/de" hreflang="de" lang="de" aria-label="DE, Deutsch">DE</a></span>
+      <a class="btn btn-primary" href="#beta" data-track="nav_cta">Request beta access</a>
     </div>
   </div>
 </header>
 
-<main id="inhalt">
+<main id="content">
 
 <section class="hero" id="beta">
-  <span id="warteliste"></span><!-- Alt-Anker, falls ältere Links auf #warteliste zeigen -->
+  <span id="warteliste"></span><!-- older links point to #warteliste -->
   <div class="wrap grid">
     <div>
-      <span class="badge"><span class="dot d-g"></span> Closed Beta · Zugang auf Anfrage</span>
-      <p class="eyebrow">Portfolio-Monitoring</p>
-      <h1>Wissen, was zählt. Selbst entscheiden.</h1>
-      <p class="lead">Portiqo analysiert und behält deine Aktien für dich im Blick: Es legt fest, worauf es bei jeder ankommt, prüft das automatisch und meldet sich, wenn es darauf ankommt. Kein ständiges Nachschauen, keine Nachrichtenflut.</p>
+      <span class="badge"><span class="dot d-g"></span> Closed beta · Access on request</span>
+      <p class="eyebrow">Portfolio monitoring</p>
+      <h1>Know what matters. Decide for yourself.</h1>
+      <p class="lead">Portiqo analyses your stocks and keeps an eye on them for you: it sets out what matters for each one, checks it automatically and gets in touch when it counts. No constant checking, no flood of news.</p>
 
       <form class="signup" data-form="hero" novalidate>
         <div class="fr">
-          <label class="hp" aria-hidden="true">Firma <input type="text" name="company" tabindex="-1" autocomplete="off"></label>
-          <input type="email" name="email" required placeholder="deine@email.de" autocomplete="email" aria-label="E-Mail-Adresse">
-          <button class="btn btn-primary" type="submit">Auf die Warteliste</button>
+          <label class="hp" aria-hidden="true">Company <input type="text" name="company" tabindex="-1" autocomplete="off"></label>
+          <input type="email" name="email" required placeholder="you@email.com" autocomplete="email" aria-label="Email address">
+          <button class="btn btn-primary" type="submit">Join the waitlist</button>
         </div>
         <p class="err" role="alert"></p>
-        <p class="hint">Kostenlos und unverbindlich. Du bekommst eine Bestätigungsmail und danach nur Nachrichten zum Start von Portiqo. Abmeldung jederzeit. <a href="/privacy#beta">Datenschutz</a></p>
+        <p class="hint">Free, with no obligation. You will get a confirmation email, and after that only messages about the launch of Portiqo. Unsubscribe at any time. <a href="/privacy#beta">Privacy (German)</a></p>
       </form>
       <div class="done" aria-live="polite"></div>
 
       <div class="trust">
-        <span><span class="dot d-b"></span> Aktien &amp; ETFs weltweit</span>
-        <span><span class="dot d-g"></span> Kein Depotzugang nötig</span>
-        <span><span class="dot d-y"></span> Datenbank in der EU</span>
-        <span><span class="dot d-g"></span> 300 Startcredits</span>
+        <span><span class="dot d-b"></span> Stocks &amp; ETFs worldwide</span>
+        <span><span class="dot d-g"></span> No access to your broker account needed</span>
+        <span><span class="dot d-y"></span> Database in the EU</span>
+        <span><span class="dot d-g"></span> 300 credits to start</span>
       </div>
     </div>
 
     <div class="cardwrap">
-      <div class="card" role="img" aria-label="Beispiel eines Portiqo-Morgen-Briefings mit einem erreichten Zielkurs, zwei Thesen-Signalen, und der Frage, ob eine alte Entscheidung noch gültig ist">
+      <div class="card" role="img" aria-label="Example of a Portiqo morning email with a target price reached, two thesis signals and the question of whether an old decision is still valid">
         <div class="chd">
           <div>
-            <div class="k">PORTIQO · MORGEN-BRIEFING</div>
-            <div class="t">Dienstag, 6:15 Uhr</div>
+            <div class="k">PORTIQO · MORNING EMAIL</div>
+            <div class="t">Tuesday, 6:15 am</div>
           </div>
           
         </div>
         <div class="sigs">
-          <p class="lbl">🎯 Zielkurs erreicht</p>
+          <p class="lbl">🎯 Target price reached</p>
           <div class="sig warn">
-            <div class="top"><span class="tk">ASML</span><span class="res" style="color:var(--amber)">598 € · Ziel 600 €</span></div>
-            <div class="ev">ASML fiel auf 598 € – dein Ziel von 600 € ist erreicht.</div>
-            <div class="nx"><span class="react">✏️ Reagieren</span> · <span class="up">▲ These bestätigt</span></div>
+            <div class="top"><span class="tk">ASML</span><span class="res" style="color:var(--amber)">€598 · Target €600</span></div>
+            <div class="ev">ASML fell to €598 – your target of €600 has been reached.</div>
+            <div class="nx"><span class="react">✏️ React</span> · <span class="up">▲ Thesis supported</span></div>
           </div>
-          <p class="lbl l2">⚑ Thesen-Signale</p>
+          <p class="lbl l2">⚑ Thesis signals</p>
           <div class="sig ok">
-            <div class="top"><span class="tk">SAP</span><span class="res up">▲ These bestätigt</span></div>
-            <div class="ev">Cloud-Backlog wächst über 25 %</div>
-            <div class="nx">Quelle: Q3-Bericht, 21.10. <span class="react">✓ abhaken</span></div>
+            <div class="top"><span class="tk">SAP</span><span class="res up">▲ Thesis supported</span></div>
+            <div class="ev">Cloud backlog growing by more than 25%</div>
+            <div class="nx">Source: Q3 report, 21 Oct <span class="react">✓ Check off</span></div>
           </div>
           <div class="sig bad">
-            <div class="top"><span class="tk">American Express</span><span class="res down">▼ These geschwächt</span></div>
-            <div class="ev">∅ Transaktionsvolumen pro Karte erneut gesunken</div>
-            <div class="nx">Quelle ↗ <span class="react">✓ abhaken</span></div>
+            <div class="top"><span class="tk">American Express</span><span class="res down">▼ Thesis weakened</span></div>
+            <div class="ev">Average transaction volume per card down again</div>
+            <div class="nx">Source ↗ <span class="react">✓ Check off</span></div>
           </div>
         </div>
         <div class="qrow conf">
-          <span>Dein Next Step ist 94 Tage alt – noch gültig?</span>
-          <span class="react">✓ Bestätigen</span>
+          <span>Your Next Step is 94 days old – still valid?</span>
+          <span class="react">✓ Confirm</span>
         </div>
       </div>
     </div>
@@ -106,24 +111,24 @@
 
 <section class="band">
   <div class="wrap">
-    <p class="kicker">Warum Portiqo</p>
-    <h2>Weniger Rauschen. Mehr Klarheit.</h2>
-    <p class="intro">Die meisten Tools erklären dir hinterher, was passiert ist. Portiqo legt vorher fest, worauf es bei jeder Aktie ankommt – und prüft es für dich.</p>
+    <p class="kicker">Why Portiqo</p>
+    <h2>Less noise. More clarity.</h2>
+    <p class="intro">Most tools explain afterwards what happened. Portiqo sets out in advance what matters for each stock – and checks it for you.</p>
     <div class="beats">
       <div class="beat">
         <p class="bn">01</p>
-        <h3>Wissen, was zählt.</h3>
-        <p>Zu jeder Aktie stehen die Punkte, an denen deine These hängt: Berichte, Prognosen, Produktstarts, Marktanteile, Zinsen. Konkrete Events, die dein persönlicher AI Agent für dich überwachen kann.</p>
+        <h3>Know what matters.</h3>
+        <p>Every stock lists the points your thesis depends on: earnings, guidance, product launches, market share, interest rates. Specific events that your personal AI agent can monitor for you.</p>
       </div>
       <div class="beat">
         <p class="bn">02</p>
-        <h3>Rechtzeitig wissen.</h3>
-        <p>Portiqo prüft laufend, nicht nur am Stichtag. Relevante Benachrichtigungen kommen vor Börsenstart, mit Quelle. Was du daraus machst, entscheidest du.</p>
+        <h3>Know in good time.</h3>
+        <p>Portiqo keeps checking, not just on the due date. Relevant updates arrive before the market opens, with their source. What you do with them is up to you.</p>
       </div>
       <div class="beat">
         <p class="bn">03</p>
-        <h3>Weniger nachschauen.</h3>
-        <p>Kein ständiges Nachschauen, keine Nachrichtenflut. Eine Mail am Morgen – oder eine pro Woche.</p>
+        <h3>Check less often.</h3>
+        <p>No constant checking, no flood of news. One email in the morning – or one a week.</p>
       </div>
     </div>
   </div>
@@ -131,80 +136,80 @@
 
 <section class="band alt">
   <div class="wrap">
-    <p class="kicker">Die Bausteine</p>
-    <h2>Was Portiqo für dich erledigt.</h2>
+    <p class="kicker">What's inside</p>
+    <h2>What Portiqo does for you.</h2>
     <div class="feats">
       <div class="feat hi">
         <div class="fi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l8 4v5c0 4.4-3.4 8.3-8 9-4.6-.7-8-4.6-8-9V7l8-4Z"/><path d="M8.5 12l2.4 2.4L15.5 10"/></svg></div>
-        <h3>Thesen-Monitoring</h3>
-        <p>Prüfpunkte je Aktie aus der Analyse, laufend gegen Berichte und Nachrichten geprüft. Eingetreten, verfehlt oder offen – du siehst es mit Beleg.</p>
-        <a class="more" href="/monitoring" data-track="features_click">Mehr →</a>
+        <h3>Thesis monitoring</h3>
+        <p>Checkpoints for each stock, taken from its analysis and checked against reports and news on an ongoing basis. Met, missed or open – you see it with the evidence.</p>
+        <a class="more" href="/monitoring" data-track="features_click">More →</a>
       </div>
       <div class="feat">
         <div class="fi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg></div>
-        <h3>Morgen-Briefing</h3>
-        <p>Jeden Börsentag vor dem Start: Signale, Zielkurse, auffällige Bewegungen gegen den Index. Auf Wunsch wöchentlich.</p>
-        <a class="more" href="/monitoring#mail" data-track="features_click">Mehr →</a>
+        <h3>Morning email</h3>
+        <p>The morning after every trading day: signals, target prices and unusual moves against the index. Weekly if you prefer.</p>
+        <a class="more" href="/monitoring#mail" data-track="features_click">More →</a>
       </div>
       <div class="feat">
         <div class="fi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1"/></svg></div>
-        <h3>Zielkurs &amp; Wiedervorlage</h3>
-        <p>Kaufzone, Verkaufszone oder „parken bis …“: per Datum oder Kurs. Portiqo meldet sich, wenn es so weit ist.</p>
-        <a class="more" href="/monitoring#mail" data-track="features_click">Mehr →</a>
+        <h3>Target price &amp; reminders</h3>
+        <p>Set a buy target, a sell target or “park until …”: by date or price. Portiqo tells you when it is reached.</p>
+        <a class="more" href="/monitoring#mail" data-track="features_click">More →</a>
       </div>
       <div class="feat">
         <div class="fi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 4h11a3 3 0 0 1 3 3v13H8a3 3 0 0 1-3-3V4Z"/><path d="M9 9h6M9 13h4"/></svg></div>
-        <h3>Dein Entscheidungsjournal</h3>
-        <p>Jeder Titel trägt deinen nächsten Schritt (BUY, HOLD, PARK …) mit Datum. Alte Entscheidungen fallen auf; ein Klick bestätigt oder ändert sie – direkt aus der Mail.</p>
-        <a class="more" href="/monitoring#mail" data-track="features_click">Mehr →</a>
+        <h3>Your decision journal</h3>
+        <p>Every title carries your own next step (BUY, HOLD, PARK …) with a date. Old decisions stand out; one click confirms or changes them – straight from the email.</p>
+        <a class="more" href="/monitoring#mail" data-track="features_click">More →</a>
       </div>
       <div class="feat">
         <div class="fi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19V5m0 14h16M8 15l3-4 3 2 4-6"/></svg></div>
-        <h3>Aktien- und ETF-Analysen</h3>
-        <p>Die Grundlage des Monitorings – mit Prüfpunkten statt nur einem Fazit.</p>
-        <a class="more" href="/analysen" data-track="features_click">Mehr →</a>
+        <h3>Stock and ETF analyses</h3>
+        <p>The basis for the monitoring – with checkpoints, not just a conclusion.</p>
+        <a class="more" href="/analyses" data-track="features_click">More →</a>
       </div>
       <div class="feat">
         <div class="fi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20V10m6 10V4m6 16v-7m4 7H2"/></svg></div>
-        <h3>Peer-Vergleich</h3>
-        <p>Zu jeder Aktie eine Tabelle mit den Wettbewerbern: Bewertung und Kennzahlen im Vergleich, mit dem Median als Maßstab. Peers lassen sich mit einem Klick auf deine Liste setzen und analysieren.</p>
-        <a class="more" href="/analysen#peers" data-track="features_click">Mehr →</a>
+        <h3>Peer comparison</h3>
+        <p>A table of competitors for every stock: valuation and key figures side by side, with the median as the yardstick. One click puts a peer on your list, ready to be analysed.</p>
+        <a class="more" href="/analyses#peers" data-track="features_click">More →</a>
       </div>
       <div class="feat">
         <div class="fi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 3v9h9"/></svg></div>
-        <h3>ETF-Analyse mit Holdings</h3>
-        <p>Was steckt im ETF, in welchen Sektoren, wie schlägt er seine Kategorie, und wo überschneidet er sich mit deinen Aktien? Dazu eine detaillierte Übersicht mit mehr als 3000 neu kategorisierten ETFs.</p>
-        <a class="more" href="/ideen#etf" data-track="features_click">Mehr →</a>
+        <h3>ETF analysis with holdings</h3>
+        <p>What is in the ETF, in which sectors, how does it compare with its category, and where does it overlap with your stocks? Plus a detailed overview of more than 3,000 newly categorised ETFs.</p>
+        <a class="more" href="/ideas#etf" data-track="features_click">More →</a>
       </div>
       <div class="feat">
         <div class="fi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 17l6-6 4 4 8-8"/><path d="M15 7h6v6"/></svg></div>
-        <h3>Momentum &amp; Technik</h3>
-        <p>Trend, Relative Stärke gegen den Index, SMA/RSI und ein Filter für Titel mit Rückenwind, direkt in der Übersicht.</p>
-        <a class="more" href="/analysen#momentum" data-track="features_click">Mehr →</a>
+        <h3>Momentum &amp; technicals</h3>
+        <p>Trend, relative strength against the index, SMA/RSI and a filter for titles in an uptrend, right in the overview.</p>
+        <a class="more" href="/analyses#momentum" data-track="features_click">More →</a>
       </div>
       <div class="feat">
         <div class="fi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 21v-7m0-4V3m8 18v-9m0-4V3m8 18v-5m0-4V3M1 14h6m2-6h6m2 8h6"/></svg></div>
-        <h3>Eigene Thesen</h3>
-        <p>Besprich eigene Thesen zu einer Aktie mit deinem AI Agent. Definiere z.B. Zielbewertungen, Product oder Customer KPIs, ...</p>
-        <a class="more" href="/monitoring#thesen" data-track="features_click">Mehr →</a>
+        <h3>Your own theses</h3>
+        <p>Discuss your own theses on a stock with your AI agent. Define target valuations, product or customer KPIs, for example ...</p>
+        <a class="more" href="/monitoring#thesen" data-track="features_click">More →</a>
       </div>
       <div class="feat">
         <div class="fi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7h18v13H3z"/><path d="M8 7V4h8v3M3 12h18"/></svg></div>
-        <h3>Portfolio &amp; Chat</h3>
-        <p>Wie verteilt sich dein Geld, und wo liegt dein größtes Risiko? Dein AI Agent kennt alle deine Positionen. Änderungen spielst du erst im Plan durch.</p>
-        <a class="more" href="/portfolio" data-track="features_click">Mehr →</a>
+        <h3>Portfolio &amp; chat</h3>
+        <p>How is your money spread, and where is your biggest risk? Your AI agent knows all your positions. Try out changes in the plan first.</p>
+        <a class="more" href="/portfolio" data-track="features_click">More →</a>
       </div>
       <div class="feat">
         <div class="fi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.5-4.5M11 8v6M8 11h6"/></svg></div>
-        <h3>Ideen-Suche</h3>
-        <p>Beschreibe ein Thema, zum Beispiel Strombedarf von Rechenzentren. Die KI sucht und prüft passende Unternehmen. Oder finde heraus, welche ETFs eine Aktie halten.</p>
-        <a class="more" href="/ideen" data-track="features_click">Mehr →</a>
+        <h3>Idea search</h3>
+        <p>Describe a theme, for example the power demand of data centres. The AI searches for matching companies and checks them. Or find out which ETFs hold a stock.</p>
+        <a class="more" href="/ideas" data-track="features_click">More →</a>
       </div>
       <div class="feat">
         <div class="fi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h16v11H9l-5 4V5Z"/><path d="M8 9h8M8 12h5"/></svg></div>
-        <h3>Fragen zur Analyse</h3>
-        <p>Etwas unklar? Frag im Chat direkt auf der Analyse-Seite nach, auch mit Websuche.</p>
-        <a class="more" href="/analysen#chat" data-track="features_click">Mehr →</a>
+        <h3>Questions about the analysis</h3>
+        <p>Something unclear? Ask in the chat right on the analysis page, with web search if needed.</p>
+        <a class="more" href="/analyses#chat" data-track="features_click">More →</a>
       </div>
     </div>
   </div>
@@ -212,72 +217,72 @@
 
 <section class="band">
   <div class="wrap">
-    <p class="kicker">Die Analysen</p>
-    <h2 class="wide">Analysen gibt es viele. Unsere sagen dir, worauf es ankommt.</h2>
-    <p class="intro">Jede Portiqo-Analyse endet nicht mit einem Fazit, sondern mit Prüfpunkten: was passieren muss, bis wann – und was es für die These heißt. Tritt es ein, steht es am nächsten Morgen in deinem Postfach.</p>
+    <p class="kicker">The analyses</p>
+    <h2 class="wide">There are plenty of analyses. Ours tell you what to look out for.</h2>
+    <p class="intro">A Portiqo analysis does not end with a conclusion but with checkpoints: what has to happen, by when – and what it means for the thesis. If it happens, it is in your inbox the next morning.</p>
     <div class="feats">
       <div class="feat hi">
-        <h3>Wenn – dann.</h3>
-        <p>Jeder Prüfpunkt hat zwei Ausgänge: übertrifft der Bericht die Schwelle, stützt das deine These; verfehlt er sie, schwächt es sie. Du weißt vorher, worauf du achtest.</p>
+        <h3>If – then.</h3>
+        <p>Every checkpoint has two outcomes: if the report beats the threshold, that supports your thesis; if it misses, that weakens it. You know in advance what to look for.</p>
       </div>
       <div class="feat">
-        <h3>Signal mit Quelle.</h3>
-        <p>Szenarien werden an jedem Börsentag neu gerechnet, deine Zielkurse geprüft. Ist es so weit, steht es mit Quelle in deiner Mail.</p>
+        <h3>Signals with a source.</h3>
+        <p>Scenarios are recalculated and your target prices checked every trading day. When something is reached, it is in your email with its source.</p>
       </div>
       <div class="feat">
-        <h3>Ein Klick aus der Mail.</h3>
-        <p>Next Step setzen, Zielkurs anpassen, parken oder abhaken – direkt im Briefing.</p>
+        <h3>One click from the email.</h3>
+        <p>Set a Next Step, adjust a target price, park or check off – right in the email.</p>
       </div>
     </div>
     <div class="lib">
-      <p class="l1">Jede Aktie, nach derselben Struktur analysiert.</p>
-      <p class="l2">Deine Aktie ist noch nicht dabei? Ein Klick, und sie steht auf der Liste.</p>
+      <p class="l1">Every stock, analysed with the same structure.</p>
+      <p class="l2">Your stock is not there yet? One click puts it on the list.</p>
     </div>
   </div>
 </section>
 
 <section class="band alt">
   <div class="wrap">
-    <p class="kicker">So funktioniert's</p>
-    <h2>In drei Schritten zum ersten Signal.</h2>
+    <p class="kicker">How it works</p>
+    <h2>Three steps to your first signal.</h2>
     <div class="steps">
-      <div class="step"><div class="n">1</div><h3>Aktien wählen oder importieren</h3><p>Aus der Bibliothek, per Suche oder als CSV aus deinem Broker. Kein Depotzugang nötig.</p></div>
-      <div class="step"><div class="n">2</div><h3>Portiqo setzt die Prüfpunkte</h3><p>Pro Aktie die entscheidenden Ereignisse mit Termin und möglichem Ausgang.</p></div>
-      <div class="step"><div class="n">3</div><h3>Morgens entscheiden</h3><p>Reagieren, bestätigen, abhaken. Oder einfach laufen lassen.</p></div>
+      <div class="step"><div class="n">1</div><h3>Choose or import stocks</h3><p>From the library, by search or as a CSV from your broker. No access to your broker account needed.</p></div>
+      <div class="step"><div class="n">2</div><h3>Portiqo sets the checkpoints</h3><p>The key events for each stock, with a date and the possible outcomes.</p></div>
+      <div class="step"><div class="n">3</div><h3>Decide in the morning</h3><p>React, confirm, check off. Or simply let it run.</p></div>
     </div>
   </div>
 </section>
 
 <section class="band" id="preise">
   <div class="wrap">
-    <p class="kicker">Zugang</p>
-    <h2>Geschlossene Beta. Plätze begrenzt.</h2>
-    <p class="intro">Zugang gibt es auf Anfrage. Während der Beta zahlst du nichts.</p>
+    <p class="kicker">Access</p>
+    <h2>Closed beta. Limited seats.</h2>
+    <p class="intro">Access is on request. You pay nothing during the beta.</p>
     <div class="plan hi one">
       <div>
-        <h3>Closed Beta</h3>
-        <p class="amt">300 Credits <small>für Analysen und AI Chat</small></p>
-        <a class="btn btn-primary" href="#beta" data-track="nav_cta">Beta-Zugang anfragen</a>
+        <h3>Closed beta</h3>
+        <p class="amt">300 credits <small>for analyses and AI chat</small></p>
+        <a class="btn btn-primary" href="#beta" data-track="nav_cta">Request beta access</a>
       </div>
-      <ul><li>Konstantes Monitoring</li><li>Watchlist, Morgen-Briefing und Portfolio</li><li>Alle fertigen Analysen</li><li>Credits verfallen nicht</li><li>Keine Zahlungsdaten nötig</li></ul>
+      <ul><li>Ongoing monitoring</li><li>Watchlist, morning email and portfolio</li><li>All finished analyses</li><li>Credits never expire</li><li>No payment details needed</li></ul>
     </div>
   </div>
 </section>
 
 <section class="band alt">
   <div class="wrap">
-    <p class="kicker">Fragen</p>
-    <h2>Häufige Fragen</h2>
+    <p class="kicker">Questions</p>
+    <h2>Frequently asked questions</h2>
     <div class="faq">
-      <details><summary>Was unterscheidet Portiqo vom Kursalarm in meiner Broker-App?</summary><p>Ein Kursalarm sagt dir, <em>dass</em> sich der Kurs bewegt. Portiqo sagt dir, ob das eingetreten ist, worauf deine These baut – mit Quelle. Zielkurse gibt's trotzdem.</p></details>
-      <details><summary>Wie oft meldet sich Portiqo?</summary><p>Einmal am Morgen vor Börsenstart oder einmal pro Woche. Keine Push-Nachrichten zwischendurch.</p></details>
-      <details><summary>Ist das Anlageberatung?</summary><p>Nein. Portiqo bereitet Unternehmensdaten auf und vergleicht dein Depot mit Grenzen, die du selbst festlegst. Es sagt dir nicht, welche Wertpapiere du kaufen, halten oder verkaufen sollst. Die Texte erstellt eine KI, sie können Fehler enthalten.</p></details>
-      <details><summary>Welche Aktien kann ich beobachten?</summary><p>Praktisch jede börsennotierte Aktie und jeden ETF. Für das Thesen-Monitoring braucht es eine Analyse – viele sind fertig, weitere kannst du anfragen.</p></details>
-      <details><summary>Muss ich mein Depot verbinden?</summary><p>Nein. Auswahl per Hand oder CSV.</p></details>
-      <details><summary>Was sind Credits?</summary><p>Credits bezahlen neue Analysen, Chat-Antworten und zusätzliche überwachte Aktien. Zum Start bekommst du 300.</p></details>
-      <details><summary>Was kostet Portiqo nach der Beta?</summary><p>Das steht noch nicht fest. Wir sagen es dir vorher, und ein Abo startet nur, wenn du es selbst abschließt.</p></details>
-      <details><summary>Wie komme ich in die Beta?</summary><p>Zugang anfragen. Wir öffnen in Wellen und melden uns per Mail.</p></details>
-      <details><summary>Was passiert mit meiner E-Mail?</summary><p>Nur für den Beta-Zugang und Infos zum Start, keine Weitergabe, Abmeldelink in jeder Mail. Details in der <a href="/privacy#beta">Datenschutzerklärung</a>.</p></details>
+      <details><summary>How is Portiqo different from the price alert in my broker app?</summary><p>A price alert tells you <em>that</em> the price is moving. Portiqo tells you whether the thing your thesis rests on has happened – with its source. You can still set target prices, too.</p></details>
+      <details><summary>How often will I hear from Portiqo?</summary><p>Once in the morning after a trading day, or once a week. No push notifications in between.</p></details>
+      <details><summary>Is this investment advice?</summary><p>No. Portiqo prepares company data and compares your portfolio with limits you set yourself. It does not tell you which securities to buy, hold or sell. The texts are written by an AI and can contain mistakes.</p></details>
+      <details><summary>Which stocks can I follow?</summary><p>Practically any listed stock and any ETF. Thesis monitoring needs an analysis – many are ready, and you can request more.</p></details>
+      <details><summary>Do I have to connect my broker account?</summary><p>No. You choose by hand or by CSV.</p></details>
+      <details><summary>What are credits?</summary><p>Credits pay for new analyses, chat answers and additional monitored stocks. You get 300 to start.</p></details>
+      <details><summary>What will Portiqo cost after the beta?</summary><p>That has not been decided yet. We will tell you beforehand, and a subscription only starts if you take one out yourself.</p></details>
+      <details><summary>How do I get into the beta?</summary><p>Request access. We open in waves and will email you.</p></details>
+      <details><summary>What happens to my email address?</summary><p>We use it only for beta access and launch news. We do not pass it on, and every email has an unsubscribe link. Details are in the <a href="/privacy#beta">privacy policy (German)</a>.</p></details>
     </div>
   </div>
 </section>
@@ -286,18 +291,18 @@
   <div class="wrap">
     <div class="final">
       <div>
-        <h2>Deine Aktien und ETFs. An jedem Börsentag geprüft.</h2>
-        <p>Wir öffnen schrittweise und melden uns per Mail.</p>
+        <h2>Your stocks and ETFs. Checked every trading day.</h2>
+        <p>We are opening step by step and will email you.</p>
       </div>
       <div>
         <form class="signup" data-form="final" novalidate>
-          <label class="hp" aria-hidden="true">Firma <input type="text" name="company" tabindex="-1" autocomplete="off"></label>
+          <label class="hp" aria-hidden="true">Company <input type="text" name="company" tabindex="-1" autocomplete="off"></label>
           <div class="fr">
-            <input type="email" name="email" required placeholder="deine@email.de" autocomplete="email" aria-label="E-Mail-Adresse">
-            <button class="btn btn-primary" type="submit">Auf die Warteliste</button>
+            <input type="email" name="email" required placeholder="you@email.com" autocomplete="email" aria-label="Email address">
+            <button class="btn btn-primary" type="submit">Join the waitlist</button>
           </div>
           <p class="err" role="alert"></p>
-          <p class="hint">Bestätigungsmail, danach nur Nachrichten zum Start. Abmeldung jederzeit. <a href="/privacy#beta">Datenschutz</a></p>
+          <p class="hint">Confirmation email, then only messages about the launch. Unsubscribe at any time. <a href="/privacy#beta">Privacy (German)</a></p>
         </form>
         <div class="done" aria-live="polite"></div>
       </div>
@@ -314,16 +319,17 @@
     </span>
     <nav>
       <a href="/monitoring">Monitoring</a>
-      <a href="/analysen">Analysen</a>
+      <a href="/analyses">Analyses</a>
       <a href="/portfolio">Portfolio</a>
-      <a href="/ideen">Ideen &amp; ETFs</a>
-      <a href="#preise">Zugang</a>
-      <a href="#beta">Beta-Zugang</a>
+      <a href="/ideas">Ideas &amp; ETFs</a>
+      <a href="#preise">Access</a>
+      <a href="#beta">Beta access</a>
       <a href="https://portfolio-canvas-ten.vercel.app/">Login</a>
-      <a href="/privacy">Datenschutz &amp; Impressum</a>
-      <a href="mailto:info@portiqo.ai">Kontakt</a>
+      <a href="/privacy">Privacy (German)</a>
+      <a href="mailto:info@portiqo.ai">Contact</a>
+      <span class="lang" role="group" aria-label="Language"><span aria-current="true">EN</span> / <a href="/de" hreflang="de" lang="de" aria-label="DE, Deutsch">DE</a></span>
     </nav>
-    <p class="fine">Portiqo – ein Projekt der SMART work labs GmbH. Keine Anlageberatung; alle Inhalte dienen ausschließlich der Information. Beispiele auf dieser Seite sind illustrativ.</p>
+    <p class="fine">Portiqo – a project of SMART work labs GmbH. Not investment advice; all content is for information only. Examples on this page are illustrative.</p>
   </div>
 </footer>
 </body>

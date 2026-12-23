@@ -72,7 +72,15 @@ function esc(s) {
   });
 }
 
-function confirmMail(base, tok) {
+// Sprache der Seite: 'en' oder 'de'. Fehlt die Angabe (ältere Links und Seiten), gilt Deutsch.
+function lang(v) { return v === 'en' ? 'en' : 'de'; }
+
+// Variante der Startseite, auf englischen Seiten mit Anhang „-en“ (z. B. c-en).
+const VARIANTS = ['a', 'b', 'c', 'a-en', 'b-en', 'c-en'];
+function variant(v) { return VARIANTS.indexOf(v) >= 0 ? v : 'a'; }
+
+function confirmMail(base, tok, lg) {
+  if (lang(lg) === 'en') return confirmMailEn(base, tok);
   const c = base + '/api/confirm?t=' + encodeURIComponent(tok);
   const u = base + '/api/unsubscribe?t=' + encodeURIComponent(tok);
   const html =
@@ -91,4 +99,23 @@ function confirmMail(base, tok) {
   return { subject: 'Bitte bestätige deine Anfrage bei Portiqo', html: html, text: text };
 }
 
-module.exports = { sql, token, siteUrl, readJson, json, str, EMAIL_RE, sendMail, confirmMail };
+function confirmMailEn(base, tok) {
+  const c = base + '/api/confirm?t=' + encodeURIComponent(tok) + '&l=en';
+  const u = base + '/api/unsubscribe?t=' + encodeURIComponent(tok) + '&l=en';
+  const html =
+    '<div lang="en" style="font-family:Arial,Helvetica,sans-serif;max-width:520px;margin:0 auto;color:#0f172a;line-height:1.55">' +
+    '<div style="background:#0f172a;color:#fff;padding:18px 22px;border-radius:12px 12px 0 0;font-weight:700;font-size:18px">Portiqo</div>' +
+    '<div style="border:1px solid #e2e8f0;border-top:0;padding:22px;border-radius:0 0 12px 12px">' +
+    '<p style="margin:0 0 12px">Hello,</p>' +
+    '<p style="margin:0 0 18px">please confirm your request for Portiqo beta access. Your request only counts once you have done so.</p>' +
+    '<p style="margin:0 0 22px"><a href="' + esc(c) + '" style="background:#2563eb;color:#fff;text-decoration:none;padding:12px 18px;border-radius:10px;font-weight:700;display:inline-block">Confirm request</a></p>' +
+    '<p style="margin:0 0 12px;font-size:14px;color:#64748b">We will only write to you about Portiqo beta access, and we will send you your access as soon as it is your turn. If you did not request access, simply ignore this email – without confirmation we do not store anything permanently.</p>' +
+    '<p style="margin:18px 0 0;font-size:12px;color:#94a3b8">SMART work labs GmbH · Subbelrather Straße 297 · 50825 Köln, Germany · <a href="' + esc(u) + '" style="color:#94a3b8">Unsubscribe</a></p>' +
+    '</div></div>';
+  const text = 'Please confirm your request for Portiqo beta access:\n' + c +
+    '\n\nIf you did not request access, simply ignore this email.\nUnsubscribe: ' + u +
+    '\n\nSMART work labs GmbH, Subbelrather Straße 297, 50825 Köln, Germany';
+  return { subject: 'Please confirm your request to Portiqo', html: html, text: text };
+}
+
+module.exports = { lang, variant, sql, token, siteUrl, readJson, json, str, EMAIL_RE, sendMail, confirmMail };

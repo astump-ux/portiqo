@@ -1,4 +1,4 @@
-// GET /api/unsubscribe?t=<token> — Eintrag vollständig löschen, dann Weiterleitung auf /abgemeldet.
+// GET /api/unsubscribe?t=<token> — Eintrag vollständig löschen, dann Weiterleitung auf /abgemeldet (mit &l=en: /unsubscribed).
 const L = require('./_lib');
 
 module.exports = async function (req, res) {
@@ -10,6 +10,6 @@ module.exports = async function (req, res) {
   }
   res.statusCode = 302;
   res.setHeader('Cache-Control', 'no-store');
-  res.setHeader('Location', '/abgemeldet');
+  res.setHeader('Location', L.lang(url.searchParams.get('l')) === 'en' ? '/unsubscribed' : '/abgemeldet');
   res.end();
 };
