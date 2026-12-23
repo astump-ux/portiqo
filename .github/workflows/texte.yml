@@ -1,0 +1,18 @@
+name: Texte
+# Sucht neue riskante Formulierungen in den sichtbaren Texten (npm run check). Keine Abhängigkeiten, keine Schlüssel.
+on:
+  pull_request:
+  push:
+    branches: [main]
+permissions:
+  contents: read
+jobs:
+  texte:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: npm run check
