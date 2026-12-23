@@ -1,10 +1,10 @@
 // POST /api/track — anonyme Reichweitenmessung je Variante und Seite.
-// Speichert nur Ereignisname (auf /funktionen mit Anhang „_funktionen“, damit die Zählung der Startseite gleich bleibt), Variante, utm_source/utm_campaign und Zeitpunkt.
+// Speichert nur Ereignisname (auf Unterseiten mit Anhang, z. B. „_monitoring“, damit die Zählung der Startseite gleich bleibt), Variante, utm_source/utm_campaign und Zeitpunkt.
 // Keine IP, kein User-Agent, keine Cookies, keine Geräte-ID.
 const L = require('./_lib');
 
 const EVENTS = ['view', 'form_start', 'nav_cta', 'plan_free', 'earlybird_click', 'survey_submit', 'features_click'];
-const PAGES = ['funktionen'];   // Startseite = ohne Anhang
+const PAGES = ['monitoring', 'analysen', 'portfolio', 'ideen'];   // Startseite = ohne Anhang
 
 module.exports = async function (req, res) {
   if (req.method !== 'POST') { res.statusCode = 204; return res.end(); }

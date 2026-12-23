@@ -1,7 +1,5 @@
 [
-  {"datei": "index.html", "stelle": "Ruhig schlafen", "anzahl": 2, "grund": "Bestand vor Einführung der Prüfung"},
-  {"datei": "index.html", "stelle": "Rechtzeitig handeln", "anzahl": 2, "grund": "Bestand vor Einführung der Prüfung"},
-  {"datei": "funktionen.html", "stelle": "Passt mein Depot", "anzahl": 1, "grund": "Bestand vor Einführung der Prüfung"},
-  {"datei": "funktionen.html", "stelle": "Was fehlt mir", "anzahl": 1, "grund": "Bestand vor Einführung der Prüfung"},
+  {"datei": "index.html", "stelle": "9 € im Monat", "anzahl": 1, "grund": "Geplanter Preis, freigegeben am 23.12.2026"},
+  {"datei": "index.html", "stelle": "9 € im Jahr", "anzahl": 1, "grund": "Geplanter Preis, freigegeben am 23.12.2026"},
   {"datei": "assets/site.js", "stelle": "passend für dich", "anzahl": 1, "grund": "unkritisch: Umfrage zum Produkt"}
 ]
