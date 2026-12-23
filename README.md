@@ -17,7 +17,7 @@ Marketing landing page (static). Deployed on Vercel → portiqo.ai.
 - Gemeinsam: `assets/site.css` (Gestaltung), `assets/site.js` (Formular, Messung), `assets/fonts.css`. Kein Build-Schritt. Navigation und Fußzeile stehen in allen fünf Seiten, Änderungen daher überall nachziehen.
 - `/funktionen` leitet auf die Startseite um.
 - Schriften liegen in `assets/fonts/` (Sora, IBM Plex; SIL OFL 1.1, Lizenztexte daneben).
-- Bilder in `assets/img/` (WebP, je `-desktop` und `-mobil`): echte Ansichten der App mit frei erfundenen Firmen und Werten, keine Nutzerdaten.
+- Bilder in `assets/img/` (WebP, je `-desktop` und `-mobil`): echte Ansichten der App, keine Nutzerdaten. Firmen und Werte sind frei erfunden, außer bei `peerssec-*` und `technik-*` (echte Firmen, Stand unter dem Bild).
 - Seite auf Deutsch, Du-Form. Anmeldung: „Beta-Zugang anfragen“ in Navigation und Preisen, „Auf die Warteliste“ im Formular. Login zeigt auf `https://portfolio-canvas-ten.vercel.app/`.
 - Die Anker `#beta` und `#warteliste` auf `/` bleiben, ältere Links zeigen darauf.
 
