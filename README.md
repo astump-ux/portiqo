@@ -6,7 +6,7 @@ Marketing landing page (static). Deployed on Vercel → portiqo.ai.
 
 | Datei | Adresse | Inhalt |
 |---|---|---|
-| `index.html` | `/` | Startseite mit Bausteinen, Preisen und Fragen |
+| `index.html` | `/` | Startseite mit Bausteinen, Zugang (`#preise`) und Fragen |
 | `monitoring.html` | `/monitoring` | Prüfpunkte, eigene Thesen (`#thesen`), Morgen-Briefing (`#mail`) |
 | `analysen.html` | `/analysen` | Aufbau der Analysen, Szenarien, Peer-Vergleich (`#peers`), Momentum und Technik (`#momentum`), Chat (`#chat`) |
 | `portfolio.html` | `/portfolio` | Verteilung, Chat, Plan |
@@ -18,7 +18,7 @@ Marketing landing page (static). Deployed on Vercel → portiqo.ai.
 - `/funktionen` leitet auf die Startseite um.
 - Schriften liegen in `assets/fonts/` (Sora, IBM Plex; SIL OFL 1.1, Lizenztexte daneben).
 - Bilder in `assets/img/` (WebP, je `-desktop` und `-mobil`): echte Ansichten der App, keine Nutzerdaten. Firmen und Werte sind frei erfunden, außer bei `peerssec-*` und `technik-*` (echte Firmen, Stand unter dem Bild).
-- Seite auf Deutsch, Du-Form. Anmeldung: „Beta-Zugang anfragen“ in Navigation und Preisen, „Auf die Warteliste“ im Formular. Login zeigt auf `https://portfolio-canvas-ten.vercel.app/`.
+- Seite auf Deutsch, Du-Form. Anmeldung: „Beta-Zugang anfragen“ in Navigation und Zugang, „Auf die Warteliste“ im Formular. Login zeigt auf `https://portfolio-canvas-ten.vercel.app/`.
 - Die Anker `#beta` und `#warteliste` auf `/` bleiben, ältere Links zeigen darauf.
 
 ## Anmeldung und Messung

@@ -1,5 +1,3 @@
 [
-  {"datei": "index.html", "stelle": "9 € im Monat", "anzahl": 1, "grund": "Geplanter Preis, freigegeben am 23.12.2026"},
-  {"datei": "index.html", "stelle": "9 € im Jahr", "anzahl": 1, "grund": "Geplanter Preis, freigegeben am 23.12.2026"},
   {"datei": "assets/site.js", "stelle": "passend für dich", "anzahl": 1, "grund": "unkritisch: Umfrage zum Produkt"}
 ]
