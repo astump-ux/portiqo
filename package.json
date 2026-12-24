@@ -10,6 +10,6 @@
     "@neondatabase/serverless": "^0.10.4"
   },
   "scripts": {
-    "check": "node scripts/pruefe-text.js --bekannt scripts/text-bekannt.json index.html monitoring.html analyses.html portfolio.html ideas.html confirmed.html unsubscribed.html de/index.html de/monitoring.html de/analysen.html de/portfolio.html de/ideen.html privacy.html bestaetigt.html abgemeldet.html assets/site.js api/_lib.js api/waitlist.js api/confirm.js api/survey.js api/unsubscribe.js api/track.js"
+    "check": "node scripts/pruefe-text.js --bekannt scripts/text-bekannt.json index.html monitoring.html analyses.html portfolio.html ideas.html confirmed.html unsubscribed.html de/index.html de/monitoring.html de/analysen.html de/portfolio.html de/ideen.html privacy.html de/datenschutz.html bestaetigt.html abgemeldet.html assets/site.js api/_lib.js api/waitlist.js api/confirm.js api/survey.js api/unsubscribe.js api/track.js"
   }
 }

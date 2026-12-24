@@ -14,9 +14,9 @@ Englisch ist Standard, Deutsch liegt unter `/de`. Beide Sprachen haben dieselben
 | `portfolio.html` → `/portfolio` | `de/portfolio.html` → `/de/portfolio` | Verteilung, Chat, Plan |
 | `ideas.html` → `/ideas` | `de/ideen.html` → `/de/ideen` | Ideen-Suche, ETFs (`#etf`) |
 | `confirmed.html`, `unsubscribed.html` | `bestaetigt.html`, `abgemeldet.html` | Ergebnis von Bestätigung und Abmeldung |
-| – | `privacy.html` → `/privacy` | Datenschutz & Impressum, nur Deutsch |
+| `privacy.html` → `/privacy` | `de/datenschutz.html` → `/de/datenschutz` | Datenschutz & Impressum (deutsche Fassung maßgeblich) |
 
-- **Texte immer in beiden Sprachen ändern.** Begriffe wie in der App (z. B. „Morning email“, „Next Step“, „Thesis“). Datenschutz heißt auf englischen Seiten „Privacy (German)“.
+- **Texte immer in beiden Sprachen ändern.** Begriffe wie in der App (z. B. „Morning email“, „Next Step“, „Thesis“). Datenschutzseite: Stand-Datum in beiden Fassungen gleich halten.
 - Umschalter „EN / DE“ in Kopf und Fuß führt auf dieselbe Seite in der anderen Sprache. Keine automatische Umleitung, kein Cookie.
 - Jede Seite trägt `lang`, `canonical`, `og:locale` und `hreflang` für `en`, `de` und `x-default` (= Englisch). Neue Seite: Paar anlegen, `hreflang` auf beiden, Datei in `package.json` (`check`) eintragen.
 - `/analysen`, `/ideen` und `/funktionen` (alte deutsche Adressen) leiten auf die deutschen Seiten um.

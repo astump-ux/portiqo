@@ -12,7 +12,7 @@ Vor jeder Änderung an sichtbaren Texten, Bildern, Formularen, Preisen, Messung 
 - Keine Versprechen zu Rendite, Sicherheit oder besseren Entscheidungen.
 - Beispiele mit erfundenen Firmen und Werten, als Beispiel gekennzeichnet.
 - Jede Aussage über die App muss heute stimmen.
-- Neue Daten, Anbieter oder Messung: zuerst `privacy.html` ergänzen, Stand-Datum anpassen.
+- Neue Daten, Anbieter oder Messung: zuerst `de/datenschutz.html` und `privacy.html` (Englisch) ergänzen, Stand-Datum in beiden anpassen.
 - Preise, Abo, Werbung mit Partnern: erst nach Entscheidung von Alex.
 
 ## Prüfen
