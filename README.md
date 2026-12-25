@@ -23,7 +23,7 @@ Englisch ist Standard, Deutsch liegt unter `/de`. Beide Sprachen haben dieselben
 - Gemeinsam: `assets/site.css` (Gestaltung), `assets/site.js` (Formular, Messung), `assets/fonts.css`. Kein Build-Schritt. Navigation und Fußzeile stehen in allen zehn Seiten, Änderungen daher überall nachziehen.
 - Schriften liegen in `assets/fonts/` (Sora, IBM Plex; SIL OFL 1.1, Lizenztexte daneben).
 - Bilder in `assets/img/` (WebP, je `-desktop` und `-mobil`): echte Ansichten der App, keine Nutzerdaten. Firmen und Werte sind frei erfunden, außer bei `peerssec-*` und `technik-*` (echte Firmen, Stand unter dem Bild).
-- Deutsch in Du-Form, Englisch britisch und mit „you“. Anmeldung auf Deutsch: „Beta-Zugang anfragen“ in Navigation und Zugang, „Auf die Warteliste“ im Formular. Login zeigt auf `https://portfolio-canvas-ten.vercel.app/`.
+- Deutsch in Du-Form, Englisch britisch und mit „you“. Anmeldung auf Deutsch: „Beta-Zugang anfragen“ in Navigation und Zugang, „Auf die Warteliste“ im Formular. Login zeigt auf `https://app.portiqo.ai/`.
 - Die Anker `#beta` und `#warteliste` auf `/` und `/de` bleiben, ältere Links zeigen darauf.
 
 ## Anmeldung und Messung
