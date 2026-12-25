@@ -37,4 +37,4 @@ Englisch ist Standard, Deutsch liegt unter `/de`. Beide Sprachen haben dieselben
 
 ## Weiterleitungen in die App (13.12.2026)
 
-`vercel.json` leitet App-Pfade auf `https://portfolio-canvas-ten.vercel.app` weiter (temporär, 307; Query-String bleibt): `/a/:ticker`, `/t/:id`, `/p/:id`, `/c/:id`, `/notiz`, `/admin`, `/admin/*`. Anlass: „Analysis ready“-Mails enthielten bis 13.12.2026 Links `https://portiqo.ai/a/<T>` (404 auf der Landingpage). Beim Umzug der App auf `app.portiqo.ai` das Ziel hier anpassen.
+`vercel.json` leitet App-Pfade auf `https://app.portiqo.ai` weiter (temporär, 307; Query-String bleibt): `/a/:ticker`, `/t/:id`, `/p/:id`, `/c/:id`, `/notiz`, `/admin`, `/admin/*`. Anlass: „Analysis ready“-Mails enthielten bis 13.12.2026 Links `https://portiqo.ai/a/<T>` (404 auf der Landingpage). Ziel ist seit 25.12.2026 `app.portiqo.ai`.

@@ -4,12 +4,12 @@
     { "source": "/funktionen", "destination": "/de", "permanent": false },
     { "source": "/analysen", "destination": "/de/analysen", "permanent": false },
     { "source": "/ideen", "destination": "/de/ideen", "permanent": false },
-    { "source": "/a/:ticker", "destination": "https://portfolio-canvas-ten.vercel.app/a/:ticker", "permanent": false },
-    { "source": "/t/:id", "destination": "https://portfolio-canvas-ten.vercel.app/t/:id", "permanent": false },
-    { "source": "/p/:id", "destination": "https://portfolio-canvas-ten.vercel.app/p/:id", "permanent": false },
-    { "source": "/c/:id", "destination": "https://portfolio-canvas-ten.vercel.app/c/:id", "permanent": false },
-    { "source": "/notiz", "destination": "https://portfolio-canvas-ten.vercel.app/notiz", "permanent": false },
-    { "source": "/admin", "destination": "https://portfolio-canvas-ten.vercel.app/admin", "permanent": false },
-    { "source": "/admin/:path*", "destination": "https://portfolio-canvas-ten.vercel.app/admin/:path*", "permanent": false }
+    { "source": "/a/:ticker", "destination": "https://app.portiqo.ai/a/:ticker", "permanent": false },
+    { "source": "/t/:id", "destination": "https://app.portiqo.ai/t/:id", "permanent": false },
+    { "source": "/p/:id", "destination": "https://app.portiqo.ai/p/:id", "permanent": false },
+    { "source": "/c/:id", "destination": "https://app.portiqo.ai/c/:id", "permanent": false },
+    { "source": "/notiz", "destination": "https://app.portiqo.ai/notiz", "permanent": false },
+    { "source": "/admin", "destination": "https://app.portiqo.ai/admin", "permanent": false },
+    { "source": "/admin/:path*", "destination": "https://app.portiqo.ai/admin/:path*", "permanent": false }
   ]
 }
