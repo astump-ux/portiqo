@@ -73,7 +73,7 @@
 
 <main class="wrap">
   <h1>Privacy &amp; legal notice</h1>
-  <p class="updated">Last updated: 23 December 2026 · <a href="/de/datenschutz" hreflang="de">Deutsch</a></p>
+  <p class="updated">Last updated: 25 December 2026 · <a href="/de/datenschutz" hreflang="de">Deutsch</a></p>
   <p class="note">This is a translation for your convenience. The <a href="/de/datenschutz" hreflang="de">German version</a> applies.</p>
 
   <h2 id="impressum">Legal notice (Impressum)</h2>
@@ -108,6 +108,7 @@
     <li><strong>Investor profile</strong> (optional): for example goal, time horizon, loss limit and experience, as well as the targets and limits you enter in the portfolio area.</li>
     <li><strong>Credits:</strong> your credit balance and every booking with its reason and time.</li>
     <li><strong>Agreement to the terms of use:</strong> version and time.</li>
+    <li><strong>Connected apps</strong> (only if you connect Claude to Portiqo): the connected program, the time of connection and last use, access keys and sign-in codes only as a hash. For each request we log the name of the function called, time, duration and whether it worked, but not its content.</li>
     <li><strong>Usage data:</strong> technically necessary server logs (e.g. time of access) and usage measurement in the app (see section 6).</li>
   </ul>
   <p class="muted" style="font-size:14px">Portiqo does not use advertising or tracking cookies and does not pass on your data for advertising purposes. For the login we set a technically necessary session cookie (valid for 12 hours).</p>
@@ -140,6 +141,15 @@
     <li><strong>For all chats:</strong> For web searches, derived search queries go to search services. We do not transmit your email address or display name. Please do not enter account numbers, health data or data about other people in chats and notes.</li>
     <li><strong>Price and company figures</strong> are obtained through queries with ticker symbols from the market data providers listed below; no personal data is transmitted in the process.</li>
   </ul>
+  <h3 id="claude">Connecting your own Claude account</h3>
+  <p>If the feature is open for your account, you can connect Portiqo to your own Claude account. This is voluntary and only happens after you sign in and agree on a separate page.</p>
+  <ul>
+    <li><strong>What Claude receives:</strong> the data your request needs, for example your positions with number of shares and values, Next Steps, target prices, notes, themes, theses and rules, targets and limits, investor profile, settings and credit balance, as well as the email address and display name of your account. It also includes analyses, news and content that other users share with you, with their display name.</li>
+    <li><strong>What Claude can change:</strong> your entries in Portiqo. It can also share theses and ideas and recommend a title to another user by email. For this, Claude first receives a preview and should ask you.</li>
+    <li><strong>Who is responsible:</strong> we transfer the data to Anthropic at your request. Anthropic processes it there under its own agreement with you, and data may also be processed outside the EU. We have no influence on how long Anthropic stores it or what Claude makes of it.</li>
+    <li><strong>Legal basis:</strong> Art. 6 (1) (b) GDPR for the connection you requested, Art. 6 (1) (f) GDPR for the log (security and prevention of misuse).</li>
+    <li><strong>Ending it:</strong> under Settings, Account, Connected apps you can disconnect at any time. Access ends immediately. Data already transferred remains with Anthropic; you can delete it there.</li>
+  </ul>
   <h3>8. Processors and hosting</h3>
   <p>To run the service we use carefully selected providers with whom data processing agreements (Art. 28 GDPR) are in place insofar as they process personal data. Some are based in the USA or process data there.</p>
   <ul>
@@ -154,9 +164,9 @@
     <li><strong>Google Fonts (Google) and cdnjs (Cloudflare):</strong> When this page and the app are opened, fonts are loaded from Google Fonts and, in the app, program libraries from cdnjs. For technical reasons the provider receives your IP address.</li>
   </ul>
   <h3>What other users see</h3>
-  <p>We do not show your positions or share counts to other users. The portfolio chat and the idea chat are private. Unless you switch it off, other invited users see the following with your display name: your chats on analysis pages (can be switched off in the settings), your saved stock ideas (can be switched off in the settings or per card) and your theses, unless they are set to private. A thesis that is public or shared by link can also be read without an account by anyone who has the link.</p>
+  <p>We do not show your positions or share counts to other users. The portfolio chat and the idea chat are private. Unless you switch it off, other invited users see the following with your display name: your chats on analysis pages (can be switched off in the settings), your saved stock ideas (can be switched off in the settings or per card) and your theses, unless they are set to private. A thesis that is public or shared by link can also be read without an account by anyone who has the link. Users who have connected Claude can also open content shared by others there, with the display name.</p>
   <h3>9. Storage period</h3>
-  <p>We store your data for as long as your account exists or for as long as it is needed for the purposes stated. On request we delete your account and the associated data.</p>
+  <p>We store your data for as long as your account exists or for as long as it is needed for the purposes stated. On request we delete your account and the associated data. We delete the log of requests from connected apps after 90 days.</p>
   <h3>10. Your rights</h3>
   <p>You have the right of access, rectification, erasure, restriction of processing, data portability and objection. To exercise these rights, write to <a href="mailto:info@portiqo.ai">info@portiqo.ai</a>. You also have the right to lodge a complaint with a data protection supervisory authority.</p>
 </main>
