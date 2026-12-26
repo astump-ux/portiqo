@@ -9,8 +9,9 @@
 <link rel="alternate" hreflang="en" href="https://portiqo.ai/privacy">
 <link rel="alternate" hreflang="de" href="https://portiqo.ai/de/datenschutz">
 <link rel="alternate" hreflang="x-default" href="https://portiqo.ai/privacy">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Sora:wght@600;700;800&family=IBM+Plex+Sans:wght@400;500;600&display=swap">
+<link rel="preload" href="/assets/fonts/sora-800.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/plex-sans-400.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/fonts.css">
 <style>
   :root{
     --hero:#0f172a; --hero-line:#1e293b;
@@ -162,7 +163,7 @@
     <li><strong>OpenRouter:</strong> routing to the AI models for all chats and part of the analyses. Behind it are changing model providers, including some outside the EU.</li>
     <li><strong>Linkup, Tavily, Exa:</strong> web search on companies and events; in addition, queries to Google News search (RSS).</li>
     <li><strong>Market data providers:</strong> Yahoo Finance, Finnhub, Alpha Vantage, Financial Modeling Prep, FRED (Federal Reserve Bank of St. Louis) and SEC EDGAR (only ticker symbols as queries). Your browser loads company logos directly from Financial Modeling Prep; for technical reasons the provider receives your IP address.</li>
-    <li><strong>Google Fonts (Google) and cdnjs (Cloudflare):</strong> When this page and the app are opened, fonts are loaded from Google Fonts and, in the app, program libraries from cdnjs. For technical reasons the provider receives your IP address.</li>
+    <li><strong>Google Fonts (Google) and cdnjs (Cloudflare):</strong> When the app is opened, fonts are loaded from Google Fonts and program libraries from cdnjs. For technical reasons the provider receives your IP address. This website serves its fonts itself.</li>
   </ul>
   <h3>What other users see</h3>
   <p>We do not show your positions, share counts or trade journal to other users. The portfolio chat and the idea chat are private. Unless you switch it off, other invited users see the following with your display name: your chats on analysis pages (can be switched off in the settings), your saved stock ideas (can be switched off in the settings or per card) and your theses, unless they are set to private. A thesis that is public or shared by link can also be read without an account by anyone who has the link. Users who have connected Claude can also open content shared by others there, with the display name.</p>
