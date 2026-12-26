@@ -73,7 +73,7 @@
 
 <main class="wrap">
   <h1>Privacy &amp; legal notice</h1>
-  <p class="updated">Last updated: 25 December 2026 · <a href="/de/datenschutz" hreflang="de">Deutsch</a></p>
+  <p class="updated">Last updated: 26 December 2026 · <a href="/de/datenschutz" hreflang="de">Deutsch</a></p>
   <p class="note">This is a translation for your convenience. The <a href="/de/datenschutz" hreflang="de">German version</a> applies.</p>
 
   <h2 id="impressum">Legal notice (Impressum)</h2>
@@ -103,6 +103,7 @@
     <li><strong>Account and contact data:</strong> your email address (for logging in by magic link or optional password, and for sending the briefing) and an optional display name. We store a password only as a salted hash (scrypt), never in plain text.</li>
     <li><strong>Login attempts:</strong> email address, time and result (successful or not). After 5 failed attempts within 15 minutes, password login is temporarily blocked for that address.</li>
     <li><strong>Portfolio data:</strong> the titles you add and what you enter about them: Next Step (e.g. BUY/HOLD/SELL/PARK) with date, notes, star rating, theme tags, target prices, park dates, number of shares where given, your own theses and monitoring rules. For a portfolio import (CSV), only the rows you import.</li>
+    <li><strong>Trade journal</strong> (optional): purchases, sales, opening balances and share splits you enter, with title, date, number of shares and, where given, price, currency, fee and reason. We also store the position before and after the entry, the time, and whether you entered it in the app or through Claude. From this we calculate your position, average price and result.</li>
     <li><strong>Feedback:</strong> 👍/👎 from the briefing and messages sent through the feedback form in the app (the text and the page you were on).</li>
     <li><strong>Chats</strong> (analysis, portfolio and idea chat): your questions, the answers and the history; in the idea chat also the titles suggested and those you saved.</li>
     <li><strong>Investor profile</strong> (optional): for example goal, time horizon, loss limit and experience, as well as the targets and limits you enter in the portfolio area.</li>
@@ -144,8 +145,8 @@
   <h3 id="claude">Connecting your own Claude account</h3>
   <p>If the feature is open for your account, you can connect Portiqo to your own Claude account. This is voluntary and only happens after you sign in and agree on a separate page.</p>
   <ul>
-    <li><strong>What Claude receives:</strong> the data your request needs, for example your positions with number of shares and values, Next Steps, target prices, notes, themes, theses and rules, targets and limits, investor profile, settings and credit balance, as well as the email address and display name of your account. It also includes analyses, news and content that other users share with you, with their display name.</li>
-    <li><strong>What Claude can change:</strong> your entries in Portiqo. It can also share theses and ideas and recommend a title to another user by email. For this, Claude first receives a preview and should ask you.</li>
+    <li><strong>What Claude receives:</strong> the data your request needs, for example your positions with number of shares and values, your trade journal with reasons, Next Steps, target prices, notes, themes, theses and rules, targets and limits, investor profile, settings and credit balance, as well as the email address and display name of your account. It also includes analyses, news and content that other users share with you, with their display name.</li>
+    <li><strong>What Claude can change:</strong> your entries in Portiqo. It can also record purchases and sales in your trade journal and undo them. In addition, it can share theses and ideas and recommend a title to another user by email. Before sharing or recommending, Claude first receives a preview and should ask you.</li>
     <li><strong>Who is responsible:</strong> we transfer the data to Anthropic at your request. Anthropic processes it there under its own agreement with you, and data may also be processed outside the EU. We have no influence on how long Anthropic stores it or what Claude makes of it.</li>
     <li><strong>Legal basis:</strong> Art. 6 (1) (b) GDPR for the connection you requested, Art. 6 (1) (f) GDPR for the log (security and prevention of misuse).</li>
     <li><strong>Ending it:</strong> under Settings, Account, Connected apps you can disconnect at any time. Access ends immediately. Data already transferred remains with Anthropic; you can delete it there.</li>
@@ -164,9 +165,9 @@
     <li><strong>Google Fonts (Google) and cdnjs (Cloudflare):</strong> When this page and the app are opened, fonts are loaded from Google Fonts and, in the app, program libraries from cdnjs. For technical reasons the provider receives your IP address.</li>
   </ul>
   <h3>What other users see</h3>
-  <p>We do not show your positions or share counts to other users. The portfolio chat and the idea chat are private. Unless you switch it off, other invited users see the following with your display name: your chats on analysis pages (can be switched off in the settings), your saved stock ideas (can be switched off in the settings or per card) and your theses, unless they are set to private. A thesis that is public or shared by link can also be read without an account by anyone who has the link. Users who have connected Claude can also open content shared by others there, with the display name.</p>
+  <p>We do not show your positions, share counts or trade journal to other users. The portfolio chat and the idea chat are private. Unless you switch it off, other invited users see the following with your display name: your chats on analysis pages (can be switched off in the settings), your saved stock ideas (can be switched off in the settings or per card) and your theses, unless they are set to private. A thesis that is public or shared by link can also be read without an account by anyone who has the link. Users who have connected Claude can also open content shared by others there, with the display name.</p>
   <h3>9. Storage period</h3>
-  <p>We store your data for as long as your account exists or for as long as it is needed for the purposes stated. On request we delete your account and the associated data. We delete the log of requests from connected apps after 90 days.</p>
+  <p>We store your data for as long as your account exists or for as long as it is needed for the purposes stated. On request we delete your account and the associated data. An entry you undo in the trade journal stays there, marked as undone, and the journal is also kept when you remove a title. You can download it as a CSV file. On request we delete individual entries or the whole journal. We delete the log of requests from connected apps after 90 days.</p>
   <h3>10. Your rights</h3>
   <p>You have the right of access, rectification, erasure, restriction of processing, data portability and objection. To exercise these rights, write to <a href="mailto:info@portiqo.ai">info@portiqo.ai</a>. You also have the right to lodge a complaint with a data protection supervisory authority.</p>
 </main>
