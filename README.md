@@ -8,20 +8,22 @@ Englisch ist Standard, Deutsch liegt unter `/de`. Beide Sprachen haben dieselben
 
 | Englisch | Deutsch | Inhalt |
 |---|---|---|
-| `index.html` → `/` | `de/index.html` → `/de` | Startseite nach Anwendungsfällen (`#verstehen`, `#merken`, `#dranbleiben`, `#gruende`, `#depot`, `#finden`), Einordnung, Funktionsliste (`#funktionen`), Zugang (`#preise`) und Fragen |
-| `monitoring.html` → `/monitoring` | `de/monitoring.html` → `/de/monitoring` | Prüfpunkte, eigene Thesen (`#thesen`), Morgen-Briefing (`#mail`) |
+| `index.html` → `/` | `de/index.html` → `/de` | Startseite nach Anwendungsfällen (`#verstehen`, `#merken`, `#dranbleiben`, `#gruende`, `#depot`, `#finden`), Einordnung, die vier Bereiche (`#funktionen`), Zugang (`#preise`) und Fragen |
+| `features.html` → `/features` | `de/funktionen.html` → `/de/funktionen` | Alle Funktionen nach vier Bereichen. Jede Kachel springt an die passende Stelle der Unterseite |
+| `monitoring.html` → `/monitoring` | `de/monitoring.html` → `/de/monitoring` | Prüfpunkte, eigene Thesen (`#thesen`), Morgen-Briefing (`#mail`, `#zielkurs`, `#journal`) |
 | `analyses.html` → `/analyses` | `de/analysen.html` → `/de/analysen` | Aufbau der Analysen, Szenarien, Peer-Vergleich (`#peers`), Momentum und Technik (`#momentum`), Chat (`#chat`) |
 | `portfolio.html` → `/portfolio` | `de/portfolio.html` → `/de/portfolio` | Verteilung, Chat, Plan |
-| `ideas.html` → `/ideas` | `de/ideen.html` → `/de/ideen` | Ideen-Suche, ETFs (`#etf`) |
+| `ideas.html` → `/ideas` | `de/ideen.html` → `/de/ideen` | Ideen-Suche, ETFs (`#etf`, `#halter`) |
 | `confirmed.html`, `unsubscribed.html` | `bestaetigt.html`, `abgemeldet.html` | Ergebnis von Bestätigung und Abmeldung |
 | `privacy.html` → `/privacy` | `de/datenschutz.html` → `/de/datenschutz` | Datenschutz & Impressum (deutsche Fassung maßgeblich) |
 
 - **Anwendungsfälle:** sechs Fragen aus Sicht des Nutzers, dieselben und in derselben Reihenfolge wie im How-To der App. Neue Funktionen einem davon zuordnen, statt einen neuen Block anzulegen. Die kleinen Beispielkarten sind HTML mit erfundenen Firmen.
+- **Weg durch die Seiten:** Startseite (warum) → Funktionsseite (was) → Unterseite (wie). Neue Funktion: Kachel auf der Funktionsseite, dazu Text mit Anker auf der Unterseite. Die Unterseiten haben oben eine Bereichsleiste und unten „Weiter mit“.
 - **Texte immer in beiden Sprachen ändern.** Begriffe wie in der App (z. B. „Morning email“, „Next Step“, „Thesis“). Datenschutzseite: Stand-Datum in beiden Fassungen gleich halten.
 - Umschalter „EN / DE“ in Kopf und Fuß führt auf dieselbe Seite in der anderen Sprache. Keine automatische Umleitung, kein Cookie.
 - Jede Seite trägt `lang`, `canonical`, `og:locale` und `hreflang` für `en`, `de` und `x-default` (= Englisch). Neue Seite: Paar anlegen, `hreflang` auf beiden, Datei in `package.json` (`check`) eintragen.
 - `/analysen`, `/ideen` und `/funktionen` (alte deutsche Adressen) leiten auf die deutschen Seiten um.
-- Gemeinsam: `assets/site.css` (Gestaltung), `assets/site.js` (Formular, Messung), `assets/fonts.css`. Kein Build-Schritt. Navigation und Fußzeile stehen in allen zehn Seiten, Änderungen daher überall nachziehen.
+- Gemeinsam: `assets/site.css` (Gestaltung), `assets/site.js` (Formular, Messung), `assets/fonts.css`. Kein Build-Schritt. Navigation und Fußzeile stehen in allen Seiten, Änderungen daher überall nachziehen.
 - Schriften liegen in `assets/fonts/` (Sora, IBM Plex; SIL OFL 1.1, Lizenztexte daneben).
 - Bilder in `assets/img/` (WebP, je `-desktop` und `-mobil`): echte Ansichten der App, keine Nutzerdaten. Firmen und Werte sind frei erfunden, außer bei `peerssec-*` und `technik-*` (echte Firmen, Stand unter dem Bild).
 - Deutsch in Du-Form, Englisch britisch und mit „you“. Anmeldung auf Deutsch: „Beta-Zugang anfragen“ in Navigation und Zugang, „Auf die Warteliste“ im Formular. Login zeigt auf `https://app.portiqo.ai/`.

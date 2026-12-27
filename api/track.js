@@ -5,7 +5,7 @@
 const L = require('./_lib');
 
 const EVENTS = ['view', 'form_start', 'nav_cta', 'plan_free', 'earlybird_click', 'survey_submit', 'features_click'];
-const PAGES = ['monitoring', 'analysen', 'portfolio', 'ideen'];   // Startseite = ohne Anhang
+const PAGES = ['funktionen', 'monitoring', 'analysen', 'portfolio', 'ideen'];   // Startseite = ohne Anhang
 
 module.exports = async function (req, res) {
   if (req.method !== 'POST') { res.statusCode = 204; return res.end(); }

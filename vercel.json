@@ -1,7 +1,7 @@
 {
   "cleanUrls": true,
   "redirects": [
-    { "source": "/funktionen", "destination": "/de", "permanent": false },
+    { "source": "/funktionen", "destination": "/de/funktionen", "permanent": false },
     { "source": "/analysen", "destination": "/de/analysen", "permanent": false },
     { "source": "/ideen", "destination": "/de/ideen", "permanent": false },
     { "source": "/a/:ticker", "destination": "https://app.portiqo.ai/a/:ticker", "permanent": false },
