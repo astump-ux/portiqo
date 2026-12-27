@@ -17,7 +17,7 @@ Englisch ist Standard, Deutsch liegt unter `/de`. Beide Sprachen haben dieselben
 | `confirmed.html`, `unsubscribed.html` | `bestaetigt.html`, `abgemeldet.html` | Ergebnis von Bestätigung und Abmeldung |
 | `privacy.html` → `/privacy` | `de/datenschutz.html` → `/de/datenschutz` | Datenschutz & Impressum (deutsche Fassung maßgeblich) |
 
-- **Anwendungsfälle:** sechs Fragen aus Sicht des Nutzers, dieselben und in derselben Reihenfolge wie im How-To der App. Neue Funktionen einem davon zuordnen, statt einen neuen Block anzulegen. Die kleinen Beispielkarten sind HTML mit erfundenen Firmen.
+- **Anwendungsfälle:** sechs Fragen aus Sicht des Nutzers, dieselben und in derselben Reihenfolge wie im How-To der App. Neue Funktionen einem davon zuordnen, statt einen neuen Block anzulegen. Die kleinen Beispielkarten sind HTML mit echten Firmennamen. Sie zeigen nur Prüfpunkte und Einordnungen, keine erfundenen Ergebnisse, Kurse oder Handlungen.
 - **Weg durch die Seiten:** Startseite (warum) → Funktionsseite (was) → Unterseite (wie). Neue Funktion: Kachel auf der Funktionsseite, dazu Text mit Anker auf der Unterseite. Die Unterseiten haben oben eine Bereichsleiste und unten „Weiter mit“.
 - **Texte immer in beiden Sprachen ändern.** Begriffe wie in der App (z. B. „Morning email“, „Next Step“, „Thesis“). Datenschutzseite: Stand-Datum in beiden Fassungen gleich halten.
 - Umschalter „EN / DE“ in Kopf und Fuß führt auf dieselbe Seite in der anderen Sprache. Keine automatische Umleitung, kein Cookie.
