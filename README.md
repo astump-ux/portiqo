@@ -8,7 +8,7 @@ Englisch ist Standard, Deutsch liegt unter `/de`. Beide Sprachen haben dieselben
 
 | Englisch | Deutsch | Inhalt |
 |---|---|---|
-| `index.html` → `/` | `de/index.html` → `/de` | Startseite mit Bausteinen, Zugang (`#preise`) und Fragen |
+| `index.html` → `/` | `de/index.html` → `/de` | Startseite nach Anwendungsfällen (`#verstehen`, `#merken`, `#dranbleiben`, `#gruende`, `#depot`, `#finden`), Einordnung, Funktionsliste (`#funktionen`), Zugang (`#preise`) und Fragen |
 | `monitoring.html` → `/monitoring` | `de/monitoring.html` → `/de/monitoring` | Prüfpunkte, eigene Thesen (`#thesen`), Morgen-Briefing (`#mail`) |
 | `analyses.html` → `/analyses` | `de/analysen.html` → `/de/analysen` | Aufbau der Analysen, Szenarien, Peer-Vergleich (`#peers`), Momentum und Technik (`#momentum`), Chat (`#chat`) |
 | `portfolio.html` → `/portfolio` | `de/portfolio.html` → `/de/portfolio` | Verteilung, Chat, Plan |
@@ -16,6 +16,7 @@ Englisch ist Standard, Deutsch liegt unter `/de`. Beide Sprachen haben dieselben
 | `confirmed.html`, `unsubscribed.html` | `bestaetigt.html`, `abgemeldet.html` | Ergebnis von Bestätigung und Abmeldung |
 | `privacy.html` → `/privacy` | `de/datenschutz.html` → `/de/datenschutz` | Datenschutz & Impressum (deutsche Fassung maßgeblich) |
 
+- **Anwendungsfälle:** sechs Fragen aus Sicht des Nutzers, dieselben und in derselben Reihenfolge wie im How-To der App. Neue Funktionen einem davon zuordnen, statt einen neuen Block anzulegen. Die kleinen Beispielkarten sind HTML mit erfundenen Firmen.
 - **Texte immer in beiden Sprachen ändern.** Begriffe wie in der App (z. B. „Morning email“, „Next Step“, „Thesis“). Datenschutzseite: Stand-Datum in beiden Fassungen gleich halten.
 - Umschalter „EN / DE“ in Kopf und Fuß führt auf dieselbe Seite in der anderen Sprache. Keine automatische Umleitung, kein Cookie.
 - Jede Seite trägt `lang`, `canonical`, `og:locale` und `hreflang` für `en`, `de` und `x-default` (= Englisch). Neue Seite: Paar anlegen, `hreflang` auf beiden, Datei in `package.json` (`check`) eintragen.
